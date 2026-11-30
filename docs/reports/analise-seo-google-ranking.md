@@ -1,9 +1,9 @@
 # Auditoria de SEO, Critérios do Google e Plano de Ação — Carlos Rocha Consultoria em TI
 
-**Data da análise:** 25/11/2026  
-**Status atual:** Fase 0 concluída e Fase 1 (itens 1 a 4 — código, SSG e SEO técnico) concluída e validada em 25/11/2026 *(pendente na Fase 1: apontamento DNS + item 5 externo — Google Search Console, Bing Webmaster Tools e Google Perfil da Empresa)*  
+**Data da análise:** 25/11/2026 *(atualizado em 30/11/2026)*  
+**Status atual:** Fase 0 concluída, Fase 1 (itens 1 a 4 — código, SSG e SEO técnico) concluída em 25/11/2026 e Fase 2 concluída integralmente e validada em 30/11/2026 *(pendente na Fase 1: apontamento DNS + item 5 externo — GSC/Bing/GBP)*  
 **Escopo analisado:** Código-fonte completo (`src/`, `public/`, `angular.json`, `package.json`) e build de produção (`dist/personal-site/browser/`)  
-**Stack atual:** Angular 22.3.0 (`@angular/build:application` + `@angular/ssr` com SSG/Prerendering `outputMode: "static"` e `provideClientHydration(withEventReplay())`), Bootstrap 5.3.9, ng-bootstrap 21.0.0, Bootstrap Icons 1.13.2  
+**Stack atual:** Angular 22.3.0 (`@angular/build:application` + `@angular/ssr` com SSG/Prerendering `outputMode: "static"` e `provideClientHydration(withEventReplay())`), Bootstrap 5.3.9 (modular via SCSS), ng-bootstrap 21.0.0, ícones SVG inline (`<app-icon>`), Cloudflare Web Analytics  
 **URL alvo configurada:** `https://rocha-consultoria.tech/` (e-mail `contato@rocha-consultoria.tech` e WhatsApp `+55 51 99242-9952`)
 
 ---
@@ -32,21 +32,21 @@ O site apresenta **excelente base visual, semântica HTML inicial e clareza de p
 4. **Limitação de site One-Page** *(⏳ Pendente — Fase 3)* + ~~Title/Meta/H1 sem foco em intenção de busca~~ *(✅ Resolvido na Fase 0)*:
    - ✅ Na Fase 0, `<title>` foi ajustado para `59` caracteres, `<meta name="description">` foi unificada em `159` caracteres entre `index.html` e `home.ts`, `<meta name="keywords">` foi removida e o `<h1>` foi otimizado (`"Consultoria em TI: Agentes de IA, Automação e Sistemas sob Medida"`).
    - ⏳ Continua pendente a expansão para páginas dedicadas por serviço, estudos de caso e blog (Fase 3).
-5. **Peso de CSS/JS/Fontes e baixa comprovação verificável de E-E-A-T** *(⏳ Pendente — Fases 2 e 3)*:
-   - O build SSG pós-Fase 1 gera `styles-6R74UQ2A.css` com **335,01 KB** (Bootstrap completo + Bootstrap Icons completos), bundle JS inicial de **297,94 KB** (`chunk-TVD7HEXV.js` + `main-Y42F6PDG.js` + `polyfills`) e fonte `bootstrap-icons.woff2` de **131 KB** (`.woff` de **177 KB**) para apenas **39 ícones** usados.
-   - Faltam sinais verificáveis de **E-E-A-T** (foto real do profissional, URL do LinkedIn no `sameAs`, estudos de caso com resultados, Google Perfil da Empresa, Política de Privacidade/LGPD).
+5. **Baixa comprovação verificável de E-E-A-T** *(⏳ Pendente — Fase 3)* + ~~Peso de CSS/JS/Fontes~~ *(✅ Otimizado na Fase 2)*:
+   - ✅ Na Fase 2, o CSS foi reduzido de **335,01 KB** (`35,97 KB` transferidos) para **89,38 KiB / 91,53 kB** (`12,52 kB` transferidos) via Bootstrap modular SCSS (`src/styles/_bootstrap.scss`); a fonte `bootstrap-icons` (`131 KB` `.woff2` + `177 KB` `.woff`) foi eliminada e substituída por `<app-icon>` com os 39 SVGs inline; as fontes `Sora` (`25,3 KB`) e `JetBrains Mono` (`31,4 KB`) passaram a ser self-hosted com `<link rel="preload">`; os logos WebP foram redimensionados para `416×108` px (`30,1 KB` e `28,8 KB`); e os 15 SVGs de tecnologias foram otimizados via SVGO (`42,3 KB` total) com `loading="lazy"`.
+   - ⏳ Ainda faltam sinais verificáveis de **E-E-A-T** (foto real do profissional, URL do LinkedIn no `sameAs`, estudos de caso com resultados, Google Perfil da Empresa, Política de Privacidade/LGPD).
 
 ### Matriz de Maturidade Atual por Pilar
 
-| Pilar | Inicial | Pós-Fase 0 | Pós-Fase 1 (itens 1–4) | Situação | Impacto no Ranking |
-| --- | :---: | :---: | :---: | --- | --- |
-| **Renderização & Indexabilidade** | 2 / 10 | 4 / 10 | **9 / 10** | HTML estático de `164 KB` pré-renderizado via SSG com `<h1>` e 6 FAQs completos + URLs limpas sem `#/` | Crítico |
-| **SEO Técnico & Infraestrutura** | 3 / 10 | 4,5 / 10 | **8,5 / 10** | `CNAME`, `robots.txt`, `sitemap.xml`, `canonical`, `404.html` sem Soft 404, OG/Twitter em `rocha-consultoria.tech`; pendente DNS/deploy e GSC | Crítico |
-| **On-Page, Conteúdo & Arquitetura** | 4 / 10 | 6 / 10 | **6 / 10** | `title`, `description`, `<h1>` e headings do footer corrigidos; aguarda páginas dedicadas por serviço/blog (Fase 3) | Alto |
-| **Dados Estruturados (Schema.org)** | 5 / 10 | 6,5 / 10 | **9 / 10** | `@graph` conectado por `@id` (`WebSite`, `WebPage`, `Person`, `ProfessionalService`, `OfferCatalog` e `FAQPage` com 6 itens); falta adicionar LinkedIn em `sameAs` | Alto |
-| **Core Web Vitals & Performance** | 5 / 10 | 5 / 10 | **6 / 10** | SSG melhora FCP/LCP inicial; otimização de CSS (335 KB), icon font (131 KB) e logos prevista para a Fase 2 | Médio-Alto |
-| **E-E-A-T, Autoridade & SEO Local** | 3 / 10 | 3 / 10 | **4 / 10** | Entidade `Person` vinculada ao GitHub e domínio próprio configurado; pendente Google Perfil da Empresa, LinkedIn, foto, cases e LGPD | Crítico |
-| **GEO (AI Overviews / IAs)** | 3 / 10 | 4 / 10 | **7 / 10** | HTML pré-renderizado completo + `robots.txt` liberando `OAI-SearchBot`/`PerplexityBot` + `dateModified` no schema | Médio-Alto |
+| Pilar | Inicial | Pós-Fase 0 | Pós-Fase 1 (itens 1–4) | Pós-Fase 2 (itens 1–4) | Situação | Impacto no Ranking |
+| --- | :---: | :---: | :---: | :---: | --- | --- |
+| **Renderização & Indexabilidade** | 2 / 10 | 4 / 10 | **9 / 10** | **9 / 10** | HTML estático de `199,7 kB` pré-renderizado via SSG com `<h1>`, `73` SVGs inline e `6` FAQs completos + URLs limpas sem `#/` | Crítico |
+| **SEO Técnico & Infraestrutura** | 3 / 10 | 4,5 / 10 | **8,5 / 10** | **8,5 / 10** | `CNAME`, `robots.txt`, `sitemap.xml`, `canonical`, `404.html` sem Soft 404, OG/Twitter em `rocha-consultoria.tech`; pendente DNS/deploy e GSC | Crítico |
+| **On-Page, Conteúdo & Arquitetura** | 4 / 10 | 6 / 10 | **6 / 10** | **6 / 10** | `title`, `description`, `<h1>` e headings do footer corrigidos; aguarda páginas dedicadas por serviço/blog (Fase 3) | Alto |
+| **Dados Estruturados (Schema.org)** | 5 / 10 | 6,5 / 10 | **9 / 10** | **9 / 10** | `@graph` conectado por `@id` (`WebSite`, `WebPage`, `Person`, `ProfessionalService`, `OfferCatalog` e `FAQPage` com 6 itens); falta adicionar LinkedIn em `sameAs` | Alto |
+| **Core Web Vitals & Performance** | 5 / 10 | 5 / 10 | **6 / 10** | **9 / 10** | CSS reduzido para `89,38 KiB` (`12,52 kB` transferidos), zero icon font, fontes self-hosted com preload e `font-size-adjust`, logos `416×108`, tech SVGs com SVGO + `loading="lazy"` | Médio-Alto |
+| **E-E-A-T, Autoridade & SEO Local** | 3 / 10 | 3 / 10 | **4 / 10** | **4 / 10** | Entidade `Person` vinculada ao GitHub e domínio próprio configurado; pendente Google Perfil da Empresa, LinkedIn, foto, cases e LGPD | Crítico |
+| **GEO (AI Overviews / IAs)** | 3 / 10 | 4 / 10 | **7 / 10** | **7 / 10** | HTML pré-renderizado completo + `robots.txt` liberando `OAI-SearchBot`/`PerplexityBot` + `dateModified` no schema | Médio-Alto |
 
 ---
 
@@ -267,32 +267,32 @@ Para competir no topo do Google contra agências e consultorias, o site deve evo
 
 ## 6. Análise 5 — Core Web Vitals & Performance (Medição Real do Build)
 
-Abaixo estão os tamanhos reais medidos no diretório `dist/personal-site/browser/` (atualizados após o build SSG da Fase 1) e em `public/`:
+Abaixo estão os tamanhos reais medidos em `dist/personal-site/browser/` e em `public/`, comparando o baseline pós-Fase 1 com o resultado pós-Fase 2 (itens 1–4 concluídos em 30/11/2026):
 
-| Ativo Medido | Tamanho Real (Raw / Transferido) | Diagnóstico |
-| --- | :---: | --- |
-| `index.html` (SSG pré-renderizado) | **164 KB** | HTML estático completo gerado em tempo de build (`ng-server-context="ssg"`), pronto para crawlers sem JS. |
-| `styles-6R74UQ2A.css` | **335,01 KB** (35,97 KB) | Inclui CSS completo do Bootstrap 5.3 + CSS completo do Bootstrap Icons (~1.900 ícones). |
-| Bundle JS inicial (`chunk-TVD7HEXV.js` + `main-Y42F6PDG.js` + `polyfills`) | **297,94 KB** (84,88 KB) | Runtime Angular + hidratação (`withEventReplay`) + ng-bootstrap + Popper (`Initial total` com CSS: **632,95 KB** raw / **120,84 KB** transferidos). |
-| Lazy chunk `home` (`chunk-ZBZ7L5RL.js`) | **77,62 KB** (17,50 KB) | Consolidado em um único chunk após remoção dos `@defer` na Fase 0. |
-| `bootstrap-icons-*.woff2` / `.woff` | **131 KB** / **177 KB** | Fonte inteira carregada quando o site usa apenas **39 ícones** (`bi-*`). |
-| `logo-horizontal.webp` / `-light.webp` | **72 KB** / **77 KB** | Imagens `800×209` / `800×214` px exibidas em `208×54` px (quase 4× maior que o necessário em pixels e ~10× mais pesada que um SVG/WebP redimensionado). |
-| `public/icons/tech/*.svg` | **116 KB** total (`linux-tux.svg` 18K, `kubernetes.svg` 15K, `postgres.svg` 13K) | Faltam `loading="lazy"` nos `<img [src]="tech.iconUrl">` em `tech-stack-section.html` e minificação via SVGO. |
-| Google Fonts (`Sora` + `JetBrains Mono`) | Requisição externa | Gera lookup DNS/TLS externo (`fonts.googleapis.com` / `fonts.gstatic.com`), impactando FCP/LCP. |
+| Ativo Medido | Pós-Fase 1 (Raw / Transferido) | Pós-Fase 2 (Raw / Transferido) | Diagnóstico |
+| --- | :---: | :---: | --- |
+| `index.html` (SSG pré-renderizado) | **164 KB** | **199,7 kB** (`195 KiB`) | HTML estático completo (`ng-server-context="ssg"`), agora incluindo `73` SVGs inline pré-renderizados (`<app-icon>`) e zero requisições extras para ícones. |
+| Bundle CSS global (`styles-*.css`) | **335,01 KB** (35,97 KB) | **89,38 KiB / 91,53 kB** (12,52 kB) | Redução de **~73%** via Bootstrap modular SCSS (`src/styles/_bootstrap.scss`) e remoção do CSS completo de `bootstrap-icons`. |
+| Bundle JS inicial (`chunk-*.js` + `main-*.js` + `polyfills`) | **297,94 KB** (84,88 KB) | **318,32 kB** (91,35 kB) | `Initial total` caiu de **632,95 KB** (`120,84 KB` transferidos) para **409,86 kB** (`103,86 kB` transferidos), já contendo os paths dos 39 ícones. |
+| Lazy chunk `home` (`chunk-*.js`) | **77,62 KB** (17,50 KB) | **76,83 kB** (17,41 kB) | Consolidado em um único chunk sem placeholders `@defer`. |
+| `bootstrap-icons-*.woff2` / `.woff` | **131 KB** / **177 KB** | **0 KB (removido)** | Pacote `bootstrap-icons` desinstalado; substituído pelo componente inline `<app-icon>` com os **39 ícones** usados. |
+| `logo-horizontal.webp` / `-light.webp` | **72 KB** / **77 KB** (`800×209` / `800×214`) | **30,1 KB** / **28,8 KB** (`416×108`) | Redimensionados para 2x Retina exato (`416×108` px para exibição em `208×54` px), reduzindo ~60% do peso. |
+| `public/icons/tech/*.svg` | **~116 KB** (sem `loading="lazy"`) | **42,3 KB** (15 SVGs) + `loading="lazy"` | Todos os 15 SVGs otimizados via SVGO (40–64% menores) e 28 tags `<img>` abaixo da dobra com `loading="lazy"`. |
+| Fontes (`Sora` + `JetBrains Mono`) | Requisição externa (Google Fonts) | **25,3 KB + 31,4 KB** (self-hosted `.woff2`) | Subset `latin` hospedado em `public/fonts/` com `font-display: swap`, `font-size-adjust: from-font` e `<link rel="preload" as="font" crossorigin>`. |
 
 ### Plano de Otimização para Garantir Core Web Vitals no Verde
 *(Metas do Google: **LCP < 2,5s**, **INP < 200ms**, **CLS < 0,1**)*
 
-1. **Importação modular do Bootstrap via SCSS (redução estimada de 60–75% do CSS):**
-   - Em vez de importar `node_modules/bootstrap/dist/css/bootstrap.min.css` no `angular.json`, importar no `src/styles.scss` apenas `@import "bootstrap/scss/functions"`, `variables`, `maps`, `mixins`, `utilities`, `grid`, `containers`, `buttons`, `forms`, `accordion`, `modal`, `navbar`, `card` e `helpers`.
-2. **Eliminar a fonte `bootstrap-icons` (economia de 131 KB de fonte + ~98 KB de CSS):**
-   - Como o projeto utiliza exatamente **39 ícones** (`bi-whatsapp`, `bi-envelope`, `bi-robot`, etc.), substituí-los por um componente leve `<app-icon name="..." />` ou mapa de SVGs inline zera o download da fonte e evita FOIT/FOUT de ícones.
-3. **Otimizar o logotipo da navbar e do footer:**
-   - Redimensionar `logo-horizontal.webp` e `logo-horizontal-light.webp` para `416×108` px (2x Retina para `208×54` px) ou exportar como **SVG otimizado** (~5–10 KB), garantindo `width` e `height` proporcionais (ex.: `208×54` vs `800×209` = `54.34px`, diferença mínima, mas no `-light` `800×214` = `55.6px`).
-4. **Self-hosting das fontes `Sora` e `JetBrains Mono`:**
-   - Hospedar os arquivos `.woff2` (apenas subset `latin`) em `public/fonts/` com `font-display: swap` e `<link rel="preload" as="font" crossorigin>`, eliminando dependência de terceiros no caminho crítico.
-5. **Adicionar `loading="lazy"` nos ícones da seção de tecnologias e otimizar SVGs com SVGO:**
-   - Em `tech-stack-section.html:43-50, 61-68, 101-109`, adicionar `loading="lazy"` nas imagens abaixo da dobra e rodar `svgo` em `public/icons/tech/*.svg`.
+1. ~~**Importação modular do Bootstrap via SCSS**~~ *(✅ Concluído na Fase 2)*:
+   - Criado `src/styles/_bootstrap.scss` importando apenas os módulos e utilitários usados, configurado em `src/styles.scss` e `angular.json` (`styles-*.css` caiu de `335,01 KB` para `89,38 KiB / 91,53 kB`, `12,52 kB` transferidos).
+2. ~~**Eliminar a fonte `bootstrap-icons`**~~ *(✅ Concluído na Fase 2)*:
+   - Extraídos os 39 paths SVG para `src/app/shared/components/icon/icon-paths.ts`, criado `<app-icon name="..." />` (`src/app/shared/components/icon/icon.ts`), atualizados todos os componentes e desinstalado `bootstrap-icons` (`0 KB` de fontes de ícone).
+3. ~~**Otimizar o logotipo da navbar e do footer**~~ *(✅ Concluído na Fase 2)*:
+   - `logo-horizontal.webp` e `logo-horizontal-light.webp` redimensionados para `416×108` px (2x Retina para `208×54` px), mantendo `logo-horizontal.png` original para compatibilidade com `ProfessionalService.logo` no Schema.org.
+4. ~~**Self-hosting das fontes `Sora` e `JetBrains Mono`**~~ *(✅ Concluído na Fase 2)*:
+   - Arquivos `.woff2` (subset `latin`) hospedados em `public/fonts/` (`sora-latin.woff2` e `jetbrains-mono-latin.woff2`) com `@font-face` (`font-display: swap`), `font-size-adjust: from-font` e `<link rel="preload" as="font" type="font/woff2" crossorigin>` em `src/index.html`, eliminando chamadas ao Google Fonts.
+5. ~~**Adicionar `loading="lazy"` nos ícones da seção de tecnologias e otimizar SVGs com SVGO**~~ *(✅ Concluído na Fase 2)*:
+   - Adicionado `loading="lazy"` em todas as imagens abaixo da dobra em `tech-stack-section.html` e executado `svgo` nos 15 SVGs de `public/icons/tech/`.
 6. **Simplificar dependências futuras (`ng-bootstrap`):**
    - O projeto hoje depende de `@ng-bootstrap/ng-bootstrap`, `@popperjs/core` e `@angular/localize/init` apenas para 3 componentes (`ngbAccordion`, `ngbCollapse`, `NgbModal`). Substituí-los por HTML nativo (`<details>`, `<dialog>`) + Angular Signals pode cortar ~40–60 KB do bundle JS inicial e melhorar ainda mais o **INP**.
 7. **Atenção à legibilidade Mobile-First (`src/styles.scss:357-360`):**
@@ -364,14 +364,18 @@ Cada vez mais decisores de PMEs pesquisam diretamente no **Google AI Overviews**
 - **Build SSG de produção (`CI=1 npm run build`):** concluído em `4,989s` com `Prerendered 1 static route.` (`Initial total: 632,95 kB` / `120,84 kB` transferidos; chunk `home`: `77,62 kB`).
 - **Inspeção automatizada em `dist/personal-site/browser/`:** `index.html` (`164 KB`) pré-renderizado com `ng-server-context="ssg"`, `<base href="/">`, `<link rel="canonical" href="https://rocha-consultoria.tech/">`, `<h1>` e todas as **6 perguntas e respostas do FAQ** diretamente no HTML estático; JSON-LD válido com os 5 nós (`WebSite`, `WebPage`, `Person`, `ProfessionalService`, `FAQPage`) e `4` serviços em `hasOfferCatalog`; `CNAME` (`rocha-consultoria.tech`), `robots.txt`, `sitemap.xml` e `404.html` (`2,1 KB`, `noindex, nofollow`) presentes e íntegros.
 
-### Fase 2 — Core Web Vitals & Experiência (Médio Prazo — 1 a 2 semanas)
-| Prioridade | Ação | Onde Alterar | Impacto | Esforço |
-| :---: | --- | --- | :---: | :---: |
-| **P2** | Importação modular do Bootstrap via SCSS (reduzir `styles.css` de 328 KB para < 90 KB) | `angular.json`, `src/styles.scss` | Alto | Médio |
-| **P2** | Substituir `bootstrap-icons` font (131 KB) por SVGs inline dos 39 ícones usados | Componentes HTML + remoção do CSS da fonte | Alto | Médio |
-| **P2** | Redimensionar logos WebP para `416×108` px (ou SVG), rodar SVGO e adicionar `loading="lazy"` nos ícones de tech | `public/brand/`, `tech-stack-section.html` | Médio | Baixo |
-| **P2** | Self-hosting de `Sora` e `JetBrains Mono` (`.woff2` latin + `preload` + `font-display: swap`) | `public/fonts/`, `src/index.html`, `src/styles.scss` | Médio-Alto | Baixo |
-| **P2** | Instalar analytics privado/leve (Cloudflare Web Analytics ou GA4) rastreando cliques em WhatsApp e E-mail | `src/index.html` / `ContactService` | Alto (medição) | Baixo |
+### Fase 2 — Core Web Vitals & Experiência (✅ Concluída em 30/11/2026)
+| Prioridade | Ação | Onde Alterado | Impacto | Esforço | Status |
+| :---: | --- | --- | :---: | :---: | :---: |
+| **P2** | Importação modular do Bootstrap via SCSS (reduzir `styles.css` de 335 KB para < 90 KiB) | `angular.json`, `src/styles.scss`, `src/styles/_bootstrap.scss` | Alto | Médio | ✅ Concluído |
+| **P2** | Substituir `bootstrap-icons` font (131 KB) por SVGs inline dos 39 ícones usados | `src/app/shared/components/icon/`, templates/TS + remoção de `bootstrap-icons` | Alto | Médio | ✅ Concluído |
+| **P2** | Redimensionar logos WebP para `416×108` px, rodar SVGO e adicionar `loading="lazy"` nos ícones de tech | `public/brand/`, `public/icons/tech/`, `tech-stack-section.html` | Médio | Baixo | ✅ Concluído |
+| **P2** | Self-hosting de `Sora` e `JetBrains Mono` (`.woff2` latin + `preload` + `font-display: swap`) | `public/fonts/`, `src/index.html`, `src/styles.scss` | Médio-Alto | Baixo | ✅ Concluído |
+| **P2** | Instalar analytics privado/leve (Cloudflare Web Analytics puro: pageviews e Core Web Vitals, sem cookies e sem eventos customizados de clique) | `src/index.html` | Alto (medição) | Baixo | ✅ Concluído |
+
+**Registro de Execução e Validação — Fase 2 (30/11/2026):**
+- **Build SSG de produção (`CI=1 npm run build`):** concluído em `3,943s` com `Prerendered 1 static route.` e zero avisos de compilação (`Initial total: 409,86 kB` / `103,86 kB` transferidos; `styles-D5V2OKJG.css`: `89,38 KiB / 91,53 kB` raw e `12,52 kB` transferidos; chunk `home`: `76,83 kB` / `17,41 kB` transferidos).
+- **Inspeção automatizada em `dist/personal-site/browser/`:** `index.html` (`199.995` bytes) pré-renderizado (`ng-server-context="ssg"`) com `73` instâncias `<app-icon><svg>` inline e `28` imagens de tecnologia com `loading="lazy"`; paridade completa de classes Bootstrap usadas pelos templates e `ng-bootstrap`; zero arquivos `.woff` de `bootstrap-icons` ou referências `bi-*`; fontes `sora-latin.woff2` (`25,3 KB`) e `jetbrains-mono-latin.woff2` (`31,4 KB`) válidas em `fonts/` com `<link rel="preload" as="font" type="font/woff2" crossorigin>` e sem chamadas ao Google Fonts; logos WebP em `416×108` px (`30,1 KB` e `28,8 KB`); 15 SVGs em `icons/tech/` otimizados via SVGO (`42,3 KB` total) preservando `viewBox`; script oficial do Cloudflare Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`) com `defer` e `data-cf-beacon` JSON válido presente no `index.html` pré-renderizado.
 
 ### Fase 3 — Expansão de Conteúdo, E-E-A-T e Autoridade (Contínuo — 1 a 3 meses)
 | Prioridade | Ação | Entrega | Impacto | Esforço |

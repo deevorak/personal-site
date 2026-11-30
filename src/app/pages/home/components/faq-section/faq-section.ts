@@ -2,11 +2,12 @@ import { Component, inject } from '@angular/core';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { FaqItem } from '../../../../core/models/site-content.model';
 import { ContactService } from '../../../../core/services/contact.service';
+import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-faq-section',
   standalone: true,
-  imports: [NgbAccordionModule],
+  imports: [NgbAccordionModule, Icon],
   templateUrl: './faq-section.html',
   styleUrl: './faq-section.scss',
 })

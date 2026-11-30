@@ -2,11 +2,12 @@ import { Component, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ContactService } from '../../../../core/services/contact.service';
 import { WhatsappModal } from '../../../../shared/components/whatsapp-modal/whatsapp-modal';
+import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-hero-section',
   standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './hero-section.html',
   styleUrl: './hero-section.scss',
 })

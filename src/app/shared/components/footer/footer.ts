@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { ContactService } from '../../../core/services/contact.service';
+import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })

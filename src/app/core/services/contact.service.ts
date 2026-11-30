@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { environment } from '../../../environments/environment';
+import { IconName } from '../../shared/components/icon/icon-paths';
 import {
   CopyFeedbackState,
   SolutionTopicKey,
@@ -75,6 +76,14 @@ export class ContactService {
   readonly emailAnnouncement = signal<string>('');
   readonly phoneCopyState = signal<CopyFeedbackState>('idle');
   readonly phoneAnnouncement = signal<string>('');
+  readonly emailCopyIcon = computed<IconName>(() => {
+    const state = this.emailCopyState();
+    return state === 'copied' ? 'check2' : state === 'failed' ? 'exclamation-circle' : 'clipboard';
+  });
+  readonly phoneCopyIcon = computed<IconName>(() => {
+    const state = this.phoneCopyState();
+    return state === 'copied' ? 'check2' : state === 'failed' ? 'exclamation-circle' : 'clipboard';
+  });
 
   private emailTimer?: ReturnType<typeof setTimeout>;
   private phoneTimer?: ReturnType<typeof setTimeout>;

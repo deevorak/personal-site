@@ -1,3 +1,5 @@
+import { IconName } from '../../shared/components/icon/icon-paths';
+
 export type SolutionTopicKey =
   | 'geral'
   | 'agentes-ia'
@@ -18,7 +20,7 @@ export interface SolutionItem {
   key: SolutionTopicKey;
   badge: string;
   title: string;
-  icon: string;
+  icon: IconName;
   summary: string;
   practicalResults: string[];
   segmentExamples: string;
@@ -26,7 +28,7 @@ export interface SolutionItem {
 }
 
 export interface DifferentiatorItem {
-  icon: string;
+  icon: IconName;
   title: string;
   description: string;
   tag: string;
@@ -56,13 +58,13 @@ export interface TechItem {
 export interface TechChip {
   name: string;
   iconUrl?: string;
-  biIcon?: string;
+  icon?: IconName;
 }
 
 export interface TechCategory {
   title: string;
   subtitle: string;
-  icon: string;
+  icon: IconName;
   badge: string;
   items: TechItem[];
 }

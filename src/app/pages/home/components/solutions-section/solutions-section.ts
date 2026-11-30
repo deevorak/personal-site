@@ -3,11 +3,12 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SolutionItem, SolutionTopicKey } from '../../../../core/models/site-content.model';
 import { ContactService } from '../../../../core/services/contact.service';
 import { WhatsappModal } from '../../../../shared/components/whatsapp-modal/whatsapp-modal';
+import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-solutions-section',
   standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './solutions-section.html',
   styleUrl: './solutions-section.scss',
 })
@@ -20,7 +21,7 @@ export class SolutionsSection {
       key: 'agentes-ia',
       badge: 'Atendimento inteligente',
       title: 'Agentes de IA para Atendimento',
-      icon: 'bi-robot',
+      icon: 'robot',
       summary:
         'Assistentes e fluxos inteligentes para tirar dúvidas, triar demandas, orientar clientes e agilizar o primeiro contato com regras e limites bem definidos.',
       practicalResults: [
@@ -35,7 +36,7 @@ export class SolutionsSection {
       key: 'sites-corporativos',
       badge: 'Presença digital',
       title: 'Sites Corporativos',
-      icon: 'bi-globe2',
+      icon: 'globe2',
       summary:
         'Sites institucionais e páginas de apresentação claras, rápidas e responsivas para fortalecer a presença digital e gerar contatos.',
       practicalResults: [
@@ -50,7 +51,7 @@ export class SolutionsSection {
       key: 'automacao-processos',
       badge: 'Eficiência operacional',
       title: 'Automação de Processos',
-      icon: 'bi-arrow-repeat',
+      icon: 'arrow-repeat',
       summary:
         'Redução de tarefas repetitivas e manuais, conectando rotinas e tornando o dia a dia operacional mais fluido.',
       practicalResults: [
@@ -65,7 +66,7 @@ export class SolutionsSection {
       key: 'sistemas-sob-medida',
       badge: 'Operação personalizada',
       title: 'Sistemas Completos sob Medida',
-      icon: 'bi-layers',
+      icon: 'layers',
       summary:
         'Aplicações e soluções personalizadas quando a operação precisa de regras próprias, organização de dados ou fluxos específicos.',
       practicalResults: [

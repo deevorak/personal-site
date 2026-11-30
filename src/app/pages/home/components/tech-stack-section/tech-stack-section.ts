@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { TechCategory, TechChip } from '../../../../core/models/site-content.model';
+import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-tech-stack-section',
   standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './tech-stack-section.html',
   styleUrl: './tech-stack-section.scss',
 })
@@ -13,7 +14,7 @@ export class TechStackSection {
     {
       title: 'Backend Corporativo & Segurança de Acesso',
       subtitle: 'Base sólida para regras de negócio críticas, APIs e controle de usuários.',
-      icon: 'bi-shield-lock',
+      icon: 'shield-lock',
       badge: 'Robustez & Acesso',
       items: [
         {
@@ -39,7 +40,7 @@ export class TechStackSection {
     {
       title: 'Agentes de IA, Automação & Eventos',
       subtitle: 'Fluxos inteligentes, integrações entre sistemas e processamento confiável em tempo real.',
-      icon: 'bi-cpu',
+      icon: 'cpu',
       badge: 'IA & Orquestração',
       items: [
         {
@@ -64,7 +65,7 @@ export class TechStackSection {
     {
       title: 'Dados, Memória para IA & Armazenamento',
       subtitle: 'Persistência confiável, respostas rápidas e busca inteligente sobre documentos da empresa.',
-      icon: 'bi-database-check',
+      icon: 'database-check',
       badge: 'Dados & RAG',
       items: [
         {
@@ -90,7 +91,7 @@ export class TechStackSection {
     {
       title: 'Infraestrutura, Containers & Front-end',
       subtitle: 'Implantação previsível, escalável e ajustada ao porte e orçamento de cada operação.',
-      icon: 'bi-hdd-network',
+      icon: 'hdd-network',
       badge: 'Deploy & Interface',
       items: [
         {
@@ -130,6 +131,6 @@ export class TechStackSection {
     { name: 'Angular', iconUrl: 'icons/tech/angular.svg' },
     { name: 'Bootstrap', iconUrl: 'icons/tech/bootstrap.svg' },
     { name: 'Git & CI/CD', iconUrl: 'icons/tech/git.svg' },
-    { name: 'APIs REST & Webhooks', biIcon: 'bi-plug' },
+    { name: 'APIs REST & Webhooks', icon: 'plug' },
   ];
 }

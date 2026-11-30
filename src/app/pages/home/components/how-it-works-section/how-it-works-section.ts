@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { ProcessStep } from '../../../../core/models/site-content.model';
+import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-how-it-works-section',
   standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './how-it-works-section.html',
   styleUrl: './how-it-works-section.scss',
 })

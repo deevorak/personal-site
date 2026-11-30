@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ContactService } from '../../../../core/services/contact.service';
 import { SolutionTopicKey } from '../../../../core/models/site-content.model';
+import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-contact-section',
   standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './contact-section.html',
   styleUrl: './contact-section.scss',
 })

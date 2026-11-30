@@ -1,0 +1,176 @@
+@use 'sass:map';
+
+$enable-dark-mode: false;
+$enable-rounded: false;
+$enable-rfs: false;
+$enable-validation-icons: false;
+$grid-row-columns: 4;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+
+$theme-colors: (
+  'primary': $primary,
+);
+
+$gutters: (
+  0: 0,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+);
+
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+$utilities: (
+  'display': (
+    'responsive': true,
+    'property': display,
+    'class': d,
+    'values': inline inline-block block flex inline-flex none,
+  ),
+  'border-top': map.merge(map.get($utilities, 'border-top'), ('responsive': false)),
+  'border-bottom': map.merge(map.get($utilities, 'border-bottom'), ('responsive': false)),
+  'width': (
+    'property': width,
+    'class': w,
+    'values': (
+      100: 100%,
+      auto: auto,
+    ),
+  ),
+  'min-width': (
+    'property': min-width,
+    'class': min-w,
+    'values': (
+      0: 0,
+    ),
+  ),
+  'height': (
+    'property': height,
+    'class': h,
+    'values': (
+      100: 100%,
+      auto: auto,
+    ),
+  ),
+  'flex-direction': map.get($utilities, 'flex-direction'),
+  'flex-grow': map.merge(map.get($utilities, 'flex-grow'), ('responsive': false)),
+  'flex-shrink': map.merge(map.get($utilities, 'flex-shrink'), ('responsive': false)),
+  'flex-wrap': map.merge(map.get($utilities, 'flex-wrap'), ('responsive': false)),
+  'justify-content': map.merge(map.get($utilities, 'justify-content'), ('responsive': false)),
+  'align-items': map.get($utilities, 'align-items'),
+  'align-self': (
+    'responsive': true,
+    'property': align-self,
+    'values': (
+      start: flex-start,
+      center: center,
+    ),
+  ),
+  'margin-x': (
+    'responsive': true,
+    'property': margin-right margin-left,
+    'class': mx,
+    'values': (
+      auto: auto,
+    ),
+  ),
+  'margin-y': (
+    'responsive': true,
+    'property': margin-top margin-bottom,
+    'class': my,
+    'values': (
+      0: 0,
+      2: map.get($spacers, 2),
+      3: map.get($spacers, 3),
+      4: map.get($spacers, 4),
+    ),
+  ),
+  'margin-top': map.merge(map.get($utilities, 'margin-top'), ('responsive': false)),
+  'margin-end': map.merge(map.get($utilities, 'margin-end'), ('responsive': false)),
+  'margin-bottom': map.merge(map.get($utilities, 'margin-bottom'), ('responsive': false)),
+  'margin-start': map.merge(map.get($utilities, 'margin-start'), ('responsive': false)),
+  'padding': (
+    'responsive': true,
+    'property': padding,
+    'class': p,
+    'values': (
+      0: 0,
+      2: map.get($spacers, 2),
+      3: map.get($spacers, 3),
+      4: map.get($spacers, 4),
+      5: map.get($spacers, 5),
+    ),
+  ),
+  'padding-x': map.get($utilities, 'padding-x'),
+  'padding-y': map.get($utilities, 'padding-y'),
+  'padding-top': (
+    'responsive': true,
+    'property': padding-top,
+    'class': pt,
+    'values': (
+      0: 0,
+      2: map.get($spacers, 2),
+      3: map.get($spacers, 3),
+      4: map.get($spacers, 4),
+    ),
+  ),
+  'padding-bottom': map.merge(map.get($utilities, 'padding-bottom'), ('responsive': false)),
+  'gap': map.merge(map.get($utilities, 'gap'), ('responsive': false)),
+  'font-size': map.get($utilities, 'font-size'),
+  'font-weight': map.get($utilities, 'font-weight'),
+  'line-height': map.get($utilities, 'line-height'),
+  'text-align': (
+    'responsive': true,
+    'property': text-align,
+    'class': text,
+    'values': (
+      start: left,
+      center: center,
+      end: right,
+    ),
+  ),
+  'text-decoration': map.get($utilities, 'text-decoration'),
+  'text-transform': map.get($utilities, 'text-transform'),
+  'white-space': map.get($utilities, 'white-space'),
+  'word-wrap': map.get($utilities, 'word-wrap'),
+  'color': (
+    'property': color,
+    'class': text,
+    'values': (
+      'white': $white,
+      'reset': inherit,
+    ),
+  ),
+);
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/forms/labels';
+@import 'bootstrap/scss/forms/form-control';
+@import 'bootstrap/scss/forms/form-select';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/accordion';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/helpers/position';
+@import 'bootstrap/scss/helpers/visually-hidden';
+@import 'bootstrap/scss/utilities/api';
+
+.nav-link {
+  display: block;
+  padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
+  text-decoration: none;
+  background: none;
+  border: 0;
+}

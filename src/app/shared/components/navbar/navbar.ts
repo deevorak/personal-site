@@ -3,6 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { ContactService } from '../../../core/services/contact.service';
 import { ThemeService } from '../../../core/services/theme.service';
+import { Icon } from '../icon/icon';
 
 interface NavLinkItem {
   id: string;
@@ -12,7 +13,7 @@ interface NavLinkItem {
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [NgbCollapseModule],
+  imports: [NgbCollapseModule, Icon],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })

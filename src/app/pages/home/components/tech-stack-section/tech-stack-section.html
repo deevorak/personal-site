@@ -3,7 +3,7 @@
     <div class="row justify-content-between align-items-end g-3 mb-5">
       <div class="col-lg-8">
         <span class="section-eyebrow mb-3">
-          <i class="bi bi-stack" aria-hidden="true"></i>
+          <app-icon name="stack" />
           <span>Tecnologias &amp; Arquitetura</span>
         </span>
         <h2 id="tech-stack-heading" class="section-title mb-3">
@@ -25,7 +25,7 @@
               <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
                 <div class="d-flex align-items-center gap-3">
                   <span class="tech-pillar-icon" aria-hidden="true">
-                    <i class="bi" [class]="category.icon"></i>
+                    <app-icon [name]="category.icon" />
                   </span>
                   <div>
                     <h3 class="h5 fw-bold mb-1">{{ category.title }}</h3>
@@ -45,6 +45,7 @@
                           alt=""
                           width="24"
                           height="24"
+                          loading="lazy"
                           decoding="async"
                           class="tech-logo-img"
                         />
@@ -63,6 +64,7 @@
                                     alt=""
                                     width="16"
                                     height="16"
+                                    loading="lazy"
                                     decoding="async"
                                     class="tech-logo-img"
                                   />
@@ -103,12 +105,13 @@
                     alt=""
                     width="16"
                     height="16"
+                    loading="lazy"
                     decoding="async"
                     class="stack-tag-icon"
                     aria-hidden="true"
                   />
-                } @else if (chip.biIcon) {
-                  <i class="bi text-primary" [class]="chip.biIcon" aria-hidden="true"></i>
+                } @else if (chip.icon) {
+                  <app-icon [name]="chip.icon" class="text-primary" />
                 }
                 <span>{{ chip.name }}</span>
               </span>

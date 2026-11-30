@@ -76,7 +76,7 @@
         <h2 class="h6 text-white fw-semibold mb-3 footer-heading">Canais diretos</h2>
         <ul class="list-unstyled d-flex flex-column gap-3 small mb-0">
           <li class="d-flex align-items-center gap-2">
-            <i class="bi bi-whatsapp footer-accent-teal fs-6" aria-hidden="true"></i>
+            <app-icon name="whatsapp" class="footer-accent-teal fs-6" />
             <a
               class="footer-link fw-medium"
               [href]="contactService.whatsappUrl()"
@@ -87,7 +87,7 @@
             </a>
           </li>
           <li class="d-flex flex-wrap align-items-center gap-2">
-            <i class="bi bi-envelope footer-accent-cyan fs-6" aria-hidden="true"></i>
+            <app-icon name="envelope" class="footer-accent-cyan fs-6" />
             <a class="footer-link fw-medium" [href]="contactService.emailHref">
               {{ contactService.email }}
             </a>
@@ -101,13 +101,7 @@
                 [attr.aria-label]="'Copiar e-mail ' + contactService.email"
                 (click)="contactService.copyEmail()"
               >
-                <i
-                  class="bi"
-                  [class.bi-clipboard]="contactService.emailCopyState() === 'idle'"
-                  [class.bi-check2]="contactService.emailCopyState() === 'copied'"
-                  [class.bi-exclamation-circle]="contactService.emailCopyState() === 'failed'"
-                  aria-hidden="true"
-                ></i>
+                <app-icon [name]="contactService.emailCopyIcon()" />
                 <span class="small">{{ contactService.emailCopyState() === 'copied' ? 'Copiado' : 'Copiar' }}</span>
               </button>
               <span
@@ -135,7 +129,7 @@
         (click)="navigateTo('inicio', $event)"
       >
         <span>Voltar ao topo</span>
-        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+        <app-icon name="arrow-up" />
       </a>
     </div>
   </div>

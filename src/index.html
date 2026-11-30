@@ -77,11 +77,19 @@
     <link rel="apple-touch-icon" sizes="72x72" href="icons/icon-72x72.png" />
     <link rel="manifest" href="site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/sora-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <script type="application/ld+json">
@@ -268,5 +276,12 @@
   </head>
   <body>
     <app-root></app-root>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "7cf7925d4d05417c8d4ced2a6691edff"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

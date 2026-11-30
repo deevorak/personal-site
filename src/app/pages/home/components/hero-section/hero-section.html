@@ -3,7 +3,7 @@
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-7">
         <div class="hero-badge mb-3">
-          <i class="bi bi-shield-check" aria-hidden="true"></i>
+          <app-icon name="shield-check" />
           <span>+20 anos em soluções corporativas • Atendimento ágil e direto</span>
         </div>
 
@@ -22,14 +22,14 @@
         <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3 mb-3">
           <a class="btn btn-whatsapp btn-lg px-4 py-3 d-inline-flex align-items-center justify-content-center gap-2"
             [href]="contactService.whatsappUrl()" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-whatsapp fs-5" aria-hidden="true"></i>
+            <app-icon name="whatsapp" class="fs-5" />
             <span>Conversar no WhatsApp</span>
           </a>
 
           <a class="btn btn-outline-slate btn-lg px-4 py-3 d-inline-flex align-items-center justify-content-center gap-2"
             href="#solucoes" (click)="scrollToSolutions($event)">
             <span>Conhecer as soluções</span>
-            <i class="bi bi-arrow-down-short fs-5" aria-hidden="true"></i>
+            <app-icon name="arrow-down-short" class="fs-5" />
           </a>
         </div>
 
@@ -37,13 +37,13 @@
           <button type="button"
             class="btn btn-link p-0 text-decoration-none text-start small fw-semibold d-inline-flex align-items-center gap-2"
             (click)="openCustomWhatsAppModal()">
-            <i class="bi bi-sliders flex-shrink-0" aria-hidden="true"></i>
+            <app-icon name="sliders" class="flex-shrink-0" />
             <span>Personalizar mensagem do WhatsApp</span>
           </button>
           <span class="text-muted small d-none d-sm-inline" aria-hidden="true">•</span>
           <a class="small text-decoration-none fw-medium text-secondary d-inline-flex align-items-center gap-1"
             [href]="contactService.emailHref">
-            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <app-icon name="envelope" />
             <span>{{ contactService.email }}</span>
           </a>
         </div>
@@ -80,7 +80,7 @@
               <h2 class="h6 fw-bold mb-0 mt-1">Da dúvida inicial à operação organizada</h2>
             </div>
             <span class="panel-status-pill">
-              <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+              <app-icon name="check-circle-fill" />
               <span>Prático</span>
             </span>
           </div>
@@ -89,7 +89,7 @@
             <div class="flow-card p-3">
               <div class="d-flex align-items-start gap-3">
                 <span class="flow-icon-box flow-icon-primary">
-                  <i class="bi bi-robot" aria-hidden="true"></i>
+                  <app-icon name="robot" />
                 </span>
                 <div>
                   <h3 class="h6 fw-bold mb-1">1. Primeiro contato e triagem com IA</h3>
@@ -104,7 +104,7 @@
             <div class="flow-card p-3">
               <div class="d-flex align-items-start gap-3">
                 <span class="flow-icon-box flow-icon-secondary">
-                  <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                  <app-icon name="diagram-3" />
                 </span>
                 <div>
                   <h3 class="h6 fw-bold mb-1">2. Automação das rotinas repetitivas</h3>
@@ -119,7 +119,7 @@
             <div class="flow-card p-3">
               <div class="d-flex align-items-start gap-3">
                 <span class="flow-icon-box flow-icon-neutral">
-                  <i class="bi bi-window-desktop" aria-hidden="true"></i>
+                  <app-icon name="window-desktop" />
                 </span>
                 <div>
                   <h3 class="h6 fw-bold mb-1">3. Site corporativo e sistema sob medida</h3>

@@ -70,13 +70,7 @@
           [attr.data-failed]="contactService.emailCopyState() === 'failed' ? 'true' : null"
           (click)="contactService.copyEmail()"
         >
-          <i
-            class="bi"
-            [class.bi-clipboard]="contactService.emailCopyState() === 'idle'"
-            [class.bi-check2]="contactService.emailCopyState() === 'copied'"
-            [class.bi-exclamation-circle]="contactService.emailCopyState() === 'failed'"
-            aria-hidden="true"
-          ></i>
+          <app-icon [name]="contactService.emailCopyIcon()" />
           <span>{{ contactService.emailCopyState() === 'copied' ? 'E-mail copiado' : 'Copiar e-mail' }}</span>
         </button>
         <span
@@ -97,7 +91,7 @@
     class="btn btn-outline-slate d-inline-flex align-items-center justify-content-center gap-2"
     [href]="contactService.mailtoUrl()"
   >
-    <i class="bi bi-envelope" aria-hidden="true"></i>
+    <app-icon name="envelope" />
     <span>Preferir enviar por e-mail</span>
   </a>
 
@@ -108,7 +102,7 @@
     rel="noopener noreferrer"
     (click)="activeModal.close('whatsapp')"
   >
-    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    <app-icon name="whatsapp" />
     <span>Abrir conversa no WhatsApp</span>
   </a>
 </div>

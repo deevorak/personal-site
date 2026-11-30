@@ -3,7 +3,7 @@
     <div class="row g-4 g-lg-5 align-items-center">
       <div class="col-lg-5">
         <span class="section-eyebrow mb-3">
-          <i class="bi bi-building-check" aria-hidden="true"></i>
+          <app-icon name="building-check" />
           <span>Por que trabalhar comigo</span>
         </span>
 
@@ -25,20 +25,20 @@
 
         <div class="consultive-box p-4">
           <h3 class="h6 fw-bold mb-2 d-flex align-items-center gap-2">
-            <i class="bi bi-check2-square text-primary" aria-hidden="true"></i>
+            <app-icon name="check2-square" class="text-primary" />
             <span>Compromisso prático em cada entrega</span>
           </h3>
           <ul class="list-unstyled d-flex flex-column gap-2 small mb-3">
             <li class="d-flex align-items-start gap-2">
-              <i class="bi bi-dot text-primary fs-5 lh-1" aria-hidden="true"></i>
+              <app-icon name="dot" class="text-primary fs-5 lh-1" />
               <span>Escopo enxuto e realista antes de iniciar qualquer código.</span>
             </li>
             <li class="d-flex align-items-start gap-2">
-              <i class="bi bi-dot text-primary fs-5 lh-1" aria-hidden="true"></i>
+              <app-icon name="dot" class="text-primary fs-5 lh-1" />
               <span>Comunicação direta do início à publicação, sem intermediários.</span>
             </li>
             <li class="d-flex align-items-start gap-2">
-              <i class="bi bi-dot text-primary fs-5 lh-1" aria-hidden="true"></i>
+              <app-icon name="dot" class="text-primary fs-5 lh-1" />
               <span>Regras claras para agentes de IA, automações e sistemas sob medida.</span>
             </li>
           </ul>
@@ -48,7 +48,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <app-icon name="whatsapp" />
             <span>Conversar sobre sua empresa</span>
           </a>
         </div>
@@ -61,7 +61,7 @@
               <article class="diff-card h-100 p-4">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <span class="diff-icon" aria-hidden="true">
-                    <i class="bi" [class]="diff.icon"></i>
+                    <app-icon [name]="diff.icon" />
                   </span>
                   <span class="diff-tag">{{ diff.tag }}</span>
                 </div>

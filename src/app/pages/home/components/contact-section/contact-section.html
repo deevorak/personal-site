@@ -4,7 +4,7 @@
       <div class="col-lg-6 d-flex flex-column justify-content-between">
         <div>
           <span class="contact-eyebrow mb-3">
-            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            <app-icon name="chat-dots" />
             <span>Contato direto</span>
           </span>
 
@@ -19,15 +19,15 @@
 
           <ul class="list-unstyled d-flex flex-column gap-2 mb-4 contact-highlights">
             <li class="d-flex align-items-center gap-2">
-              <i class="bi bi-check-circle-fill contact-accent-teal" aria-hidden="true"></i>
+              <app-icon name="check-circle-fill" class="contact-accent-teal" />
               <span>Conversa direta com {{ contactService.ownerName }}</span>
             </li>
             <li class="d-flex align-items-center gap-2">
-              <i class="bi bi-check-circle-fill contact-accent-teal" aria-hidden="true"></i>
+              <app-icon name="check-circle-fill" class="contact-accent-teal" />
               <span>+20 anos de experiência corporativa e atendimento ao cidadão</span>
             </li>
             <li class="d-flex align-items-center gap-2">
-              <i class="bi bi-check-circle-fill contact-accent-teal" aria-hidden="true"></i>
+              <app-icon name="check-circle-fill" class="contact-accent-teal" />
               <span>Atuação como profissional autônomo (pessoa física, sem CNPJ)</span>
             </li>
           </ul>
@@ -52,7 +52,7 @@
                 class="btn btn-outline-cyan-dark btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
                 [href]="contactService.mailtoUrl()"
               >
-                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <app-icon name="envelope" />
                 <span>Enviar e-mail</span>
               </a>
 
@@ -65,13 +65,7 @@
                   [attr.aria-label]="'Copiar endereço de e-mail ' + contactService.email"
                   (click)="contactService.copyEmail()"
                 >
-                  <i
-                    class="bi"
-                    [class.bi-clipboard]="contactService.emailCopyState() === 'idle'"
-                    [class.bi-check2]="contactService.emailCopyState() === 'copied'"
-                    [class.bi-exclamation-circle]="contactService.emailCopyState() === 'failed'"
-                    aria-hidden="true"
-                  ></i>
+                  <app-icon [name]="contactService.emailCopyIcon()" />
                   <span>{{ contactService.emailCopyState() === 'copied' ? 'Copiado!' : 'Copiar e-mail' }}</span>
                 </button>
                 <span
@@ -151,7 +145,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="bi bi-whatsapp fs-5" aria-hidden="true"></i>
+              <app-icon name="whatsapp" class="fs-5" />
               <span>Enviar no WhatsApp</span>
             </a>
 
@@ -164,13 +158,7 @@
                 [attr.aria-label]="'Copiar número do WhatsApp ' + contactService.whatsappDisplay"
                 (click)="contactService.copyPhone()"
               >
-                <i
-                  class="bi"
-                  [class.bi-clipboard]="contactService.phoneCopyState() === 'idle'"
-                  [class.bi-check2]="contactService.phoneCopyState() === 'copied'"
-                  [class.bi-exclamation-circle]="contactService.phoneCopyState() === 'failed'"
-                  aria-hidden="true"
-                ></i>
+                <app-icon [name]="contactService.phoneCopyIcon()" />
                 <span>{{ contactService.phoneCopyState() === 'copied' ? 'Copiado!' : 'Copiar número' }}</span>
               </button>
               <span
