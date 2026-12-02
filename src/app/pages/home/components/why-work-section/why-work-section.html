@@ -1,72 +1,43 @@
 <section class="section-padding section-canvas border-top" aria-labelledby="why-work-heading">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center">
+    <div class="row g-4 g-lg-5 align-items-start">
       <div class="col-lg-5">
-        <span class="section-eyebrow mb-3">
-          <app-icon name="building-check" />
-          <span>Por que trabalhar comigo</span>
-        </span>
-
         <h2 id="why-work-heading" class="section-title mb-3">
-          Bagagem corporativa e de atendimento ao público sem burocracia
+          Experiência corporativa de 20 anos sem a lentidão de grandes agências
         </h2>
 
         <p class="text-secondary mb-3">
-          Ao longo de mais de duas décadas como Analista de TI e Desenvolvedor de Software —
-          incluindo atuação em empresa pública em sistemas de atendimento ao cidadão — aprendi que
-          um bom sistema precisa funcionar bem para quem atende e ser simples para quem usa.
+          Ao longo de mais de duas décadas como Analista de TI e Desenvolvedor de Software, incluindo
+          atuação em empresa pública com sistemas de atendimento ao cidadão, aprendi que tecnologia
+          só gera valor quando simplifica o trabalho da equipe e melhora a vida do cliente.
         </p>
 
         <p class="text-secondary mb-4">
-          Levo esse mesmo rigor de organização, confiabilidade e clareza de processos para pequenas e
-          médias empresas de qualquer segmento, com a proximidade de um profissional autônomo
-          (pessoa física, sem CNPJ) e escopo ajustado à sua realidade.
+          Esse rigor de organização, segurança e previsibilidade é aplicado hoje em pequenas e
+          médias empresas de qualquer segmento, com escopo enxuto e comunicação direta em cada etapa.
         </p>
 
-        <div class="consultive-box p-4">
-          <h3 class="h6 fw-bold mb-2 d-flex align-items-center gap-2">
-            <app-icon name="check2-square" class="text-primary" />
-            <span>Compromisso prático em cada entrega</span>
-          </h3>
-          <ul class="list-unstyled d-flex flex-column gap-2 small mb-3">
-            <li class="d-flex align-items-start gap-2">
-              <app-icon name="dot" class="text-primary fs-5 lh-1" />
-              <span>Escopo enxuto e realista antes de iniciar qualquer código.</span>
-            </li>
-            <li class="d-flex align-items-start gap-2">
-              <app-icon name="dot" class="text-primary fs-5 lh-1" />
-              <span>Comunicação direta do início à publicação, sem intermediários.</span>
-            </li>
-            <li class="d-flex align-items-start gap-2">
-              <app-icon name="dot" class="text-primary fs-5 lh-1" />
-              <span>Regras claras para agentes de IA, automações e sistemas sob medida.</span>
-            </li>
-          </ul>
-          <a
-            class="btn btn-brand btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
-            [href]="contactService.whatsappUrl()"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <app-icon name="whatsapp" />
-            <span>Conversar sobre sua empresa</span>
-          </a>
-        </div>
+        <a
+          class="btn btn-brand px-4 py-3 d-inline-flex align-items-center gap-2"
+          [href]="contactService.whatsappUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" class="fs-5" />
+          <span>Conversar sobre sua empresa</span>
+        </a>
       </div>
 
       <div class="col-lg-7">
         <div class="row row-cols-1 row-cols-md-2 g-4">
           @for (diff of differentiators; track diff.title) {
             <div class="col">
-              <article class="diff-card h-100 p-4">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <span class="diff-icon" aria-hidden="true">
-                    <app-icon [name]="diff.icon" />
-                  </span>
-                  <span class="diff-tag">{{ diff.tag }}</span>
-                </div>
-                <h3 class="h5 fw-bold mb-2">{{ diff.title }}</h3>
-                <p class="small text-secondary mb-0">{{ diff.description }}</p>
+              <article class="diff-item h-100 p-4">
+                <span class="diff-icon mb-3" aria-hidden="true">
+                  <app-icon [name]="diff.icon" />
+                </span>
+                <h3 class="subsection-title mb-2">{{ diff.title }}</h3>
+                <p class="text-secondary mb-0">{{ diff.description }}</p>
               </article>
             </div>
           }

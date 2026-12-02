@@ -12,11 +12,11 @@
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -78,11 +78,14 @@
   color-scheme: dark;
   --color-scheme: dark;
 
-  /* Tipografia — DESIGN.md */
+  /* Tipografia — 2 famílias + escala estrita de 3 tamanhos no corpo */
   --font-display: 'Sora', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --text-heading: clamp(1.75rem, 2.6vw, 2.375rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
 
-  /* Espaçamento e raios (0px estrito) — DESIGN.md */
+  /* Espaçamento e geometria arquitetônica (0px) */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -91,19 +94,20 @@
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Paleta bruta — tema escuro (padrão DESIGN.md) */
-  --bg-lowest-dark: #060e1f;
-  --bg-canvas-dark: #0b1324;
-  --bg-surface-dark: #111b2e;
-  --bg-subtle-dark: #181f31;
-  --bg-card-dark: #1e293b;
-  --bg-elevated-dark: #222a3c;
-  --bg-highest-dark: #2d3547;
-  --bg-input-dark: #0d1526;
-  --bg-header-dark: rgba(11, 19, 36, 0.92);
-  --bg-header-scrolled-dark: rgba(6, 14, 31, 0.96);
-  --bg-tooltip-dark: #1e293b;
+  /* Paleta bruta — tema escuro executivo */
+  --bg-lowest-dark: #040914;
+  --bg-canvas-dark: #060d1a;
+  --bg-surface-dark: #0d1628;
+  --bg-subtle-dark: #111c33;
+  --bg-card-dark: #132038;
+  --bg-elevated-dark: #192946;
+  --bg-highest-dark: #223456;
+  --bg-input-dark: #081122;
+  --bg-header-dark: transparent;
+  --bg-header-scrolled-dark: rgba(6, 13, 26, 0.9);
+  --bg-tooltip-dark: #132038;
 
   --ink-primary-dark: #f8fafc;
   --ink-secondary-dark: #cbd5e1;
@@ -113,7 +117,7 @@
   --accent-primary-hover-dark: #7bd0ff;
   --accent-primary-soft-dark: rgba(56, 189, 248, 0.12);
   --accent-primary-border-dark: rgba(56, 189, 248, 0.35);
-  --on-primary-dark: #0b1324;
+  --on-primary-dark: #060d1a;
 
   --accent-secondary-dark: #2dd4bf;
   --accent-secondary-soft-dark: rgba(45, 212, 191, 0.12);
@@ -127,28 +131,28 @@
   --danger-soft-dark: #3b1219;
   --danger-solid-dark: #93000a;
 
-  --border-subtle-dark: #334155;
-  --border-strong-dark: #475569;
-  --border-hover-dark: rgba(56, 189, 248, 0.4);
+  --border-subtle-dark: rgba(148, 163, 184, 0.18);
+  --border-strong-dark: rgba(148, 163, 184, 0.32);
+  --border-hover-dark: rgba(56, 189, 248, 0.45);
 
-  --glow-primary-dark: 0 0 16px rgba(56, 189, 248, 0.15);
-  --glow-primary-hover-dark: 0 0 22px rgba(56, 189, 248, 0.28);
+  --glow-primary-dark: 0 0 20px rgba(56, 189, 248, 0.18);
+  --glow-primary-hover-dark: 0 0 28px rgba(56, 189, 248, 0.32);
   --focus-ring-shadow-dark: 0 0 0 1px #38bdf8;
 
-  --scrollbar-track-dark: #060e1f;
-  --scrollbar-thumb-dark: #475569;
+  --scrollbar-track-dark: #040914;
+  --scrollbar-thumb-dark: #334155;
 
-  /* Paleta bruta — tema claro (alternância opcional com contraste WCAG AA >= 4.5:1) */
+  /* Paleta bruta — tema claro arquitetônico */
   --bg-lowest-light: #e2e8f0;
   --bg-canvas-light: #f8fafc;
   --bg-surface-light: #f1f5f9;
-  --bg-subtle-light: #eef2f6;
+  --bg-subtle-light: #e9eef5;
   --bg-card-light: #ffffff;
-  --bg-elevated-light: #f1f5f9;
+  --bg-elevated-light: #eef2f6;
   --bg-highest-light: #e2e8f0;
   --bg-input-light: #ffffff;
-  --bg-header-light: rgba(248, 250, 252, 0.94);
-  --bg-header-scrolled-light: rgba(255, 255, 255, 0.97);
+  --bg-header-light: transparent;
+  --bg-header-scrolled-light: rgba(248, 250, 252, 0.94);
   --bg-tooltip-light: #0f172a;
 
   --ink-primary-light: #0f172a;
@@ -173,18 +177,18 @@
   --danger-soft-light: #fef2f2;
   --danger-solid-light: #b91c1c;
 
-  --border-subtle-light: #cbd5e1;
-  --border-strong-light: #94a3b8;
+  --border-subtle-light: rgba(15, 23, 42, 0.12);
+  --border-strong-light: rgba(15, 23, 42, 0.24);
   --border-hover-light: rgba(2, 132, 199, 0.45);
 
-  --glow-primary-light: 0 0 14px rgba(2, 132, 199, 0.18);
-  --glow-primary-hover-light: 0 0 20px rgba(2, 132, 199, 0.28);
+  --glow-primary-light: 0 4px 16px rgba(2, 132, 199, 0.16);
+  --glow-primary-hover-light: 0 6px 22px rgba(2, 132, 199, 0.28);
   --focus-ring-shadow-light: 0 0 0 1px #0284c7;
 
   --scrollbar-track-light: #e2e8f0;
   --scrollbar-thumb-light: #64748b;
 
-  /* Tokens semânticos base (padrão escuro DESIGN.md) */
+  /* Tokens semânticos base (padrão escuro) */
   --bg-lowest: var(--bg-lowest-dark);
   --bg-canvas: var(--bg-canvas-dark);
   --bg-surface: var(--bg-surface-dark);
@@ -235,14 +239,12 @@
   --accordion-icon-filter: brightness(0) invert(0.9);
   --form-select-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
 
-  /* Override explícito via <meta name="color-scheme" content="light"> */
   &:has(> head > meta[name='color-scheme'][content='light']) {
     color-scheme: light;
     --color-scheme: light;
     @include light-tokens;
   }
 
-  /* Tokens adaptativos nativos via light-dark() */
   @supports (color: light-dark(white, black)) {
     --bg-lowest: light-dark(var(--bg-lowest-light), var(--bg-lowest-dark));
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
@@ -310,12 +312,10 @@
     --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
 
-  /* Adapta UI nativa (scrollbars e controles de formulário) */
   accent-color: var(--accent-primary);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 
-  /* Sobrescrita de tokens do Bootstrap 5.3 — geometria 0px e tipografia técnica */
-  --bs-body-font-family: var(--font-mono);
+  --bs-body-font-family: var(--font-body);
   --bs-body-color: var(--ink-secondary);
   --bs-body-bg: var(--bg-canvas);
   --bs-primary: var(--accent-primary);
@@ -332,7 +332,6 @@
   --bs-border-radius-pill: 0px;
 }
 
-/* Fallback legado de scrollbar sem conflitar com scrollbar-color padrão */
 @supports not (scrollbar-color: auto) {
   :root::-webkit-scrollbar {
     width: 12px;
@@ -348,13 +347,21 @@
   }
 }
 
-/* Visibilidade das opções do alternador de tema (padrão dark -> exibe opção tema claro) */
+/* Visibilidade do alternador de tema e logo SSR-safe */
 .theme-option-when-light {
   display: none !important;
 }
 
 .theme-option-when-dark {
   display: inline-flex !important;
+}
+
+.brand-logo-light {
+  display: none;
+}
+
+.brand-logo-dark {
+  display: inline-flex;
 }
 
 :root:has(> head > meta[name='color-scheme'][content='light']) {
@@ -364,6 +371,16 @@
 
   .theme-option-when-dark {
     display: none !important;
+  }
+
+  .site-header.is-scrolled {
+    .brand-logo-light {
+      display: inline-flex;
+    }
+
+    .brand-logo-dark {
+      display: none;
+    }
   }
 }
 
@@ -379,10 +396,9 @@ html {
 }
 
 body {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-size-adjust: from-font;
-  line-height: 1.571;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
   color: var(--ink-secondary);
   background-color: var(--bg-canvas);
   -webkit-font-smoothing: antialiased;
@@ -398,9 +414,8 @@ h5,
 h6,
 .balanced-heading {
   font-family: var(--font-display);
-  font-size-adjust: from-font;
   color: var(--ink-primary);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -410,8 +425,8 @@ li,
   text-wrap: pretty;
 }
 
-.font-mono-label {
-  font-family: var(--font-mono);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .app-icon {
@@ -431,7 +446,7 @@ li,
   pointer-events: none;
 }
 
-/* Grade fluida e container 1280px — DESIGN.md */
+/* Grade fluida 1280px */
 .container {
   max-width: 1280px;
   padding-inline: 1rem;
@@ -445,7 +460,7 @@ li,
   }
 }
 
-/* Mapeamento de utilitários e controles Bootstrap 5.3 para tokens de tema */
+/* Utilitários mapeados aos tokens de tema e disciplina de 3 escalas */
 .text-dark {
   color: var(--ink-primary) !important;
 }
@@ -464,6 +479,10 @@ li,
 
 .text-success {
   color: var(--accent-secondary) !important;
+}
+
+.small {
+  font-size: var(--text-sm) !important;
 }
 
 .bg-primary-subtle {
@@ -487,15 +506,20 @@ li,
   border-color: var(--accent-secondary-border) !important;
 }
 
-/* Campos de formulário — 0px, #0D1526, #334155, foco #38BDF8 */
+/* Campos de formulário — 0px, fundo escuro/claro, foco nítido */
 .form-control,
 .form-select {
   background-color: var(--bg-input);
   color: var(--ink-primary);
   border: 1px solid var(--border-subtle);
   border-radius: 0px;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  padding: 0.6875rem 0.875rem;
+  transition:
+    border-color 0.18s var(--ease-out-expo),
+    box-shadow 0.18s var(--ease-out-expo);
 }
 
 .form-control::placeholder {
@@ -539,7 +563,6 @@ li,
   filter: var(--btn-close-filter);
 }
 
-/* Ajuste de contraste para logotipos SVG monocromáticos escuros no modo escuro */
 img[src*='kafka.svg'],
 img[src*='keycloak.svg'],
 img[src*='openai.svg'] {
@@ -552,12 +575,12 @@ section[id],
 }
 
 .section-padding {
-  padding-block: 4rem;
+  padding-block: 4.5rem;
 }
 
 @media (min-width: 992px) {
   .section-padding {
-    padding-block: 5.5rem;
+    padding-block: 6.5rem;
   }
 }
 
@@ -585,65 +608,53 @@ section[id],
   }
 }
 
-/* Eyebrow / Tag retangular 0px com label-sm uppercase */
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: 0px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-  background-color: var(--accent-primary-soft);
-  border: 1px solid var(--accent-primary-border);
-}
-
+/* Escala tipográfica consistente para títulos de seção e leads */
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: var(--text-heading);
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .section-lead {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  line-height: 1.625;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
   color: var(--ink-secondary);
-  max-width: 66ch;
+  max-width: 60ch;
 }
 
-/* Botões — 0px, JetBrains Mono uppercase label-lg */
-.btn {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+.subsection-title {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
   font-weight: 600;
-  line-height: 1.25rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+/* Botões — 0px, Plus Jakarta Sans em sentence case */
+.btn {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
   border-radius: 0px;
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
+    background-color 0.18s var(--ease-out-expo),
+    border-color 0.18s var(--ease-out-expo),
+    color 0.18s var(--ease-out-expo),
+    box-shadow 0.18s var(--ease-out-expo),
+    transform 0.18s var(--ease-out-expo);
 }
 
-.btn-sm {
-  font-size: 0.75rem;
-  line-height: 1rem;
-}
-
+.btn-sm,
 .btn-lg {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-sm);
+  line-height: 1.35;
 }
 
 .btn-link {
@@ -665,7 +676,7 @@ input:focus-visible {
   box-shadow: var(--focus-ring-shadow);
 }
 
-/* Primary CTA — #38BDF8 fill + #0B1324 text + luminous glow */
+/* Primary CTA */
 .btn-whatsapp,
 .btn-brand {
   --bs-btn-color: var(--on-primary);
@@ -683,11 +694,14 @@ input:focus-visible {
 
 .btn-whatsapp:hover,
 .btn-brand:hover {
-  transform: translateY(-1px);
   box-shadow: var(--glow-primary-hover);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(-1px);
+  }
 }
 
-/* Secondary CTA — transparente com borda 1px #38BDF8 e texto #38BDF8 */
+/* Secondary CTA */
 .btn-outline-slate {
   --bs-btn-color: var(--accent-primary);
   --bs-btn-bg: transparent;
@@ -700,7 +714,7 @@ input:focus-visible {
   --bs-btn-active-border-color: var(--accent-primary);
 }
 
-/* Botão utilitário neutro com borda estrutural #334155 */
+/* Botão utilitário neutro */
 .btn-outline-tech-neutral {
   --bs-btn-color: var(--ink-secondary);
   --bs-btn-bg: transparent;
@@ -744,15 +758,15 @@ input:focus-visible {
   padding: 0.25rem 0.625rem;
   border-radius: 0px;
   border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
   color: var(--ink-primary-dark);
   background-color: var(--bg-tooltip);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.16s ease;
+  transition: opacity 0.16s var(--ease-out-expo);
   z-index: 20;
 }
 
@@ -772,7 +786,7 @@ input:focus-visible {
   border-color: var(--danger-text);
 }
 
-/* Accordion Bootstrap personalizado — 0px, #1E293B, borda 1px #334155 */
+/* Accordion FAQ — limpo com divisores arquitetônicos */
 .faq-accordion .accordion-item {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -790,8 +804,8 @@ input:focus-visible {
 .faq-accordion .accordion-button {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--text-body);
+  line-height: 1.45;
   color: var(--ink-primary);
   background-color: var(--bg-card);
   border-radius: 0px;
@@ -811,54 +825,26 @@ input:focus-visible {
 }
 
 .faq-accordion .accordion-body {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   padding: 1.25rem 1.375rem;
   color: var(--ink-secondary);
   line-height: 1.65;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 
 @media (forced-colors: active) {
-  .step-number,
-  .section-eyebrow,
-  .hero-badge,
-  .panel-status-pill,
-  .solution-badge,
-  .segment-chip,
-  .tech-pillar-badge,
-  .stack-tag,
   .copy-feedback-bubble,
-  .solution-card,
-  .diff-card,
-  .tech-pillar-card,
-  .step-card,
-  .consultive-box,
-  .faq-helper-card,
+  .solution-item,
+  .diff-item,
+  .tech-pillar,
+  .step-item,
   .email-contact-card,
   .whatsapp-composer-card,
   .btn {
     border: 1px solid CanvasText;
   }
 
-  .hero-section {
-    background-image: none;
-  }
-
-  .topic-pill.is-selected {
-    border: 2px solid Highlight;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-
-  .btn-whatsapp:hover,
-  .btn-brand:hover {
-    transform: none;
+  [role='tab'][aria-selected='true']::after {
+    border-block-end: 3px solid Highlight;
   }
 }

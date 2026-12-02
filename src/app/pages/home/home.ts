@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { HeroSection } from './components/hero-section/hero-section';
+import { ImpactScenariosSection } from './components/impact-scenarios-section/impact-scenarios-section';
 import { SolutionsSection } from './components/solutions-section/solutions-section';
 import { WhyWorkSection } from './components/why-work-section/why-work-section';
 import { TechStackSection } from './components/tech-stack-section/tech-stack-section';
@@ -13,6 +14,7 @@ import { ContactSection } from './components/contact-section/contact-section';
   standalone: true,
   imports: [
     HeroSection,
+    ImpactScenariosSection,
     SolutionsSection,
     WhyWorkSection,
     TechStackSection,

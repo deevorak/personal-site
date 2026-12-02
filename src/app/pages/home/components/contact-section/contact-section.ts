@@ -13,8 +13,9 @@ import { Icon } from '../../../../shared/components/icon/icon';
 export class ContactSection {
   readonly contactService = inject(ContactService);
 
-  selectTopic(key: SolutionTopicKey): void {
-    this.contactService.selectTopic(key);
+  onTopicChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.contactService.selectTopic(select.value as SolutionTopicKey);
   }
 
   onMessageInput(event: Event): void {

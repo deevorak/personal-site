@@ -1,33 +1,24 @@
 <section class="section-padding section-surface border-top" aria-labelledby="faq-heading">
   <div class="container">
-    <div class="row g-4 g-lg-5">
+    <div class="row g-4 g-lg-5 align-items-start">
       <div class="col-lg-4">
-        <span class="section-eyebrow mb-3">
-          <app-icon name="question-circle" />
-          <span>Perguntas frequentes</span>
-        </span>
-        <h2 id="faq-heading" class="section-title mb-3">Dúvidas comuns antes de começarmos</h2>
+        <h2 id="faq-heading" class="section-title mb-3">
+          Perguntas frequentes antes de começarmos
+        </h2>
         <p class="text-secondary mb-4">
-          Transparência desde o primeiro contato sobre atuação como pessoa física, atendimento a
-          diferentes segmentos, uso responsável de IA e formato de trabalho.
+          Transparência desde o primeiro contato sobre atendimento a diferentes segmentos, uso
+          seguro de IA, prazos e formato de trabalho.
         </p>
 
-        <div class="faq-helper-card p-4">
-          <h3 class="h6 fw-bold mb-2">Ficou alguma dúvida específica?</h3>
-          <p class="small text-secondary mb-3">
-            Me envie uma mensagem rápida contando seu cenário. Respondo de forma direta e sem
-            compromisso.
-          </p>
-          <a
-            class="btn btn-outline-slate btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
-            [href]="contactService.whatsappUrl()"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <app-icon name="whatsapp" />
-            <span>Tirar dúvida no WhatsApp</span>
-          </a>
-        </div>
+        <a
+          class="btn btn-outline-slate px-4 py-2 d-inline-flex align-items-center gap-2"
+          [href]="contactService.whatsappUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" />
+          <span>Tirar dúvida no WhatsApp</span>
+        </a>
       </div>
 
       <div class="col-lg-8">

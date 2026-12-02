@@ -3,17 +3,12 @@
     <div class="row g-4 g-lg-5 align-items-stretch">
       <div class="col-lg-6 d-flex flex-column justify-content-between">
         <div>
-          <span class="contact-eyebrow mb-3">
-            <app-icon name="chat-dots" />
-            <span>Contato direto</span>
-          </span>
-
           <h2 id="contact-heading" class="section-title text-white mb-3">
-            Vamos conversar sobre o atendimento e os processos da sua empresa?
+            Vamos destravar o atendimento e os processos da sua empresa?
           </h2>
 
           <p class="contact-lead mb-4">
-            Conte brevemente o que hoje consome tempo da sua equipe ou dificulta o atendimento aos
+            Conte brevemente o que hoje consome tempo da sua equipe ou dificulta a resposta aos
             clientes. Retorno diretamente para avaliarmos o caminho mais simples e viável.
           </p>
 
@@ -28,7 +23,7 @@
             </li>
             <li class="d-flex align-items-center gap-2">
               <app-icon name="check-circle-fill" class="contact-accent-teal" />
-              <span>Atuação como profissional autônomo (pessoa física, sem CNPJ)</span>
+              <span>Proposta objetiva com escopo, prazos e entregas definidas</span>
             </li>
           </ul>
         </div>
@@ -36,11 +31,11 @@
         <div class="email-contact-card p-4">
           <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
             <div>
-              <span class="small text-uppercase fw-semibold email-label d-block mb-1">
+              <span class="small fw-semibold email-label d-block mb-1">
                 Prefere falar por e-mail?
               </span>
               <a
-                class="h5 fw-bold text-white text-decoration-none d-inline-block mb-0 text-break"
+                class="subsection-title text-white text-decoration-none d-inline-block mb-0 text-break"
                 [href]="contactService.emailHref"
               >
                 {{ contactService.email }}
@@ -66,7 +61,7 @@
                   (click)="contactService.copyEmail()"
                 >
                   <app-icon [name]="contactService.emailCopyIcon()" />
-                  <span>{{ contactService.emailCopyState() === 'copied' ? 'Copiado!' : 'Copiar e-mail' }}</span>
+                  <span>{{ contactService.emailCopyState() === 'copied' ? 'Copiado!' : 'Copiar' }}</span>
                 </button>
                 <span
                   class="copy-feedback-bubble"
@@ -84,35 +79,27 @@
 
       <div class="col-lg-6">
         <div class="whatsapp-composer-card p-4 p-xl-5 h-100 d-flex flex-column">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
-            <div>
-              <h3 class="h4 fw-bold text-dark mb-1">Iniciar conversa no WhatsApp</h3>
-              <p class="small text-muted mb-0">
-                Número direto: <strong class="text-dark">{{ contactService.whatsappDisplay }}</strong>
-              </p>
-            </div>
-            <span class="composer-status-tag px-2 py-1">
-              Mensagem editável
-            </span>
+          <div class="pb-3 mb-3 border-bottom">
+            <h3 class="subsection-title text-dark mb-1">Iniciar conversa no WhatsApp</h3>
+            <p class="small text-muted mb-0 tabular-nums">
+              Número direto: <strong class="text-dark">{{ contactService.whatsappDisplay }}</strong>
+            </p>
           </div>
 
           <div class="mb-3">
-            <span class="form-label fw-semibold small text-dark d-block mb-2">
+            <label for="contactTopicSelect" class="form-label fw-semibold small text-dark">
               1. Escolha o assunto (opcional):
-            </span>
-            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Selecionar tema da mensagem">
+            </label>
+            <select
+              id="contactTopicSelect"
+              class="form-select"
+              [value]="contactService.selectedTopic()"
+              (change)="onTopicChange($event)"
+            >
               @for (topic of contactService.topicOptions; track topic.key) {
-                <button
-                  type="button"
-                  class="btn btn-sm topic-pill"
-                  [class.is-selected]="contactService.selectedTopic() === topic.key"
-                  [attr.aria-pressed]="contactService.selectedTopic() === topic.key"
-                  (click)="selectTopic(topic.key)"
-                >
-                  {{ topic.shortLabel }}
-                </button>
+                <option [value]="topic.key">{{ topic.label }}</option>
               }
-            </div>
+            </select>
           </div>
 
           <div class="mb-4">
