@@ -1,124 +1,73 @@
 <section class="section-padding section-surface border-top" aria-labelledby="tech-stack-heading">
   <div class="container">
-    <div class="row justify-content-between align-items-end g-3 mb-5">
-      <div class="col-lg-8">
-        <span class="section-eyebrow mb-3">
-          <app-icon name="stack" />
-          <span>Tecnologias &amp; Arquitetura</span>
-        </span>
-        <h2 id="tech-stack-heading" class="section-title mb-3">
-          Soluções construídas com tecnologias consolidadas de mercado
-        </h2>
-        <p class="section-lead mb-0">
-          Por trás de uma operação simples para a sua equipe, utilizo ferramentas adotadas por
-          grandes ambientes corporativos — escolhidas para entregar segurança, velocidade e
-          liberdade de evolução sem aprisionar o seu negócio.
-        </p>
-      </div>
+    <div class="tech-header mb-5">
+      <h2 id="tech-stack-heading" class="section-title mb-3">
+        Tecnologias consolidadas para sistemas feitos para durar
+      </h2>
+      <p class="section-lead mb-0">
+        Por trás de uma operação simples para a sua equipe, utilizo ferramentas adotadas por
+        grandes ambientes corporativos, dimensionadas na medida exata para não gerar custos
+        desnecessários nem aprisionar o seu negócio.
+      </p>
     </div>
 
-    <div class="row row-cols-1 row-cols-lg-2 g-4">
+    <div class="row row-cols-1 row-cols-lg-2 g-4 g-xl-5">
       @for (category of categories; track category.title; let isEven = $even) {
         <div class="col">
-          <article class="card tech-pillar-card h-100" [class.is-secondary-accent]="!isEven">
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
-                <div class="d-flex align-items-center gap-3">
-                  <span class="tech-pillar-icon" aria-hidden="true">
-                    <app-icon [name]="category.icon" />
-                  </span>
-                  <div>
-                    <h3 class="h5 fw-bold mb-1">{{ category.title }}</h3>
-                    <p class="small text-muted mb-0">{{ category.subtitle }}</p>
-                  </div>
-                </div>
-                <span class="tech-pillar-badge d-none d-sm-inline-flex">{{ category.badge }}</span>
+          <article class="tech-pillar h-100 p-4 p-xl-5" [class.is-secondary-accent]="!isEven">
+            <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+              <span class="tech-pillar-icon" aria-hidden="true">
+                <app-icon [name]="category.icon" />
+              </span>
+              <div>
+                <h3 class="subsection-title mb-1">{{ category.title }}</h3>
+                <p class="small text-muted mb-0">{{ category.subtitle }}</p>
               </div>
-
-              <ul class="list-unstyled d-flex flex-column gap-3 mb-0 mt-2">
-                @for (tech of category.items; track tech.name) {
-                  <li class="tech-item-row p-3">
-                    <div class="d-flex align-items-start gap-3">
-                      <span class="tech-logo-box" aria-hidden="true">
-                        <img
-                          [src]="tech.iconUrl"
-                          alt=""
-                          width="24"
-                          height="24"
-                          loading="lazy"
-                          decoding="async"
-                          class="tech-logo-img"
-                        />
-                      </span>
-
-                      <div class="flex-grow-1 min-w-0">
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-                          <span class="fw-bold text-dark">{{ tech.name }}</span>
-
-                          @if (tech.secondaryIconUrls?.length) {
-                            <span class="d-inline-flex align-items-center gap-1" aria-hidden="true">
-                              @for (secUrl of tech.secondaryIconUrls; track secUrl) {
-                                <span class="tech-logo-mini">
-                                  <img
-                                    [src]="secUrl"
-                                    alt=""
-                                    width="16"
-                                    height="16"
-                                    loading="lazy"
-                                    decoding="async"
-                                    class="tech-logo-img"
-                                  />
-                                </span>
-                              }
-                            </span>
-                          }
-                        </div>
-                        <p class="small text-secondary mb-0">{{ tech.role }}</p>
-                      </div>
-                    </div>
-                  </li>
-                }
-              </ul>
             </div>
+
+            <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
+              @for (tech of category.items; track tech.name) {
+                <li class="d-flex align-items-start gap-3">
+                  <span class="tech-logo-box" aria-hidden="true">
+                    <img
+                      [src]="tech.iconUrl"
+                      alt=""
+                      width="24"
+                      height="24"
+                      loading="lazy"
+                      decoding="async"
+                      class="tech-logo-img"
+                    />
+                  </span>
+
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                      <span class="fw-semibold text-dark">{{ tech.name }}</span>
+
+                      @if (tech.secondaryIconUrls?.length) {
+                        <span class="d-inline-flex align-items-center gap-2" aria-hidden="true">
+                          @for (secUrl of tech.secondaryIconUrls; track secUrl) {
+                            <img
+                              [src]="secUrl"
+                              alt=""
+                              width="16"
+                              height="16"
+                              loading="lazy"
+                              decoding="async"
+                              class="tech-logo-secondary"
+                            />
+                          }
+                        </span>
+                      }
+                    </div>
+                    <p class="text-secondary mb-0">{{ tech.role }}</p>
+                  </div>
+                </li>
+              }
+            </ul>
           </article>
         </div>
       }
-    </div>
-
-    <div class="stack-summary-bar p-4 mt-4">
-      <div class="row align-items-center g-3">
-        <div class="col-lg-5">
-          <h3 class="h6 fw-bold mb-1">Ecossistema completo e dimensionamento consciente</h3>
-          <p class="small text-secondary mb-0">
-            Cada projeto recebe apenas a complexidade necessária — desde uma <strong>VPS</strong>
-            enxuta com <strong>Docker</strong> até arquiteturas distribuídas com
-            <strong>Kubernetes</strong>, mensageria e IA, dentre outras ferramentas.
-          </p>
-        </div>
-        <div class="col-lg-7">
-          <div class="d-flex flex-wrap gap-2">
-            @for (chip of stackHighlights; track chip.name) {
-              <span class="stack-tag font-mono-label">
-                @if (chip.iconUrl) {
-                  <img
-                    [src]="chip.iconUrl"
-                    alt=""
-                    width="16"
-                    height="16"
-                    loading="lazy"
-                    decoding="async"
-                    class="stack-tag-icon"
-                    aria-hidden="true"
-                  />
-                } @else if (chip.icon) {
-                  <app-icon [name]="chip.icon" class="text-primary" />
-                }
-                <span>{{ chip.name }}</span>
-              </span>
-            }
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>

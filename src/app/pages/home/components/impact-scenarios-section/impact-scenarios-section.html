@@ -1,0 +1,98 @@
+<section class="section-padding section-canvas" aria-labelledby="impact-heading">
+  <div class="container">
+    <div class="impact-header mb-4">
+      <h2 id="impact-heading" class="section-title mb-3">
+        O que muda na rotina da sua empresa
+      </h2>
+      <p class="section-lead mb-0">
+        Selecione uma frente para ver como gargalos comuns se transformam em atendimento ágil e
+        operação organizada.
+      </p>
+    </div>
+
+    <div class="scenario-tablist-wrap mb-4">
+      <div
+        role="tablist"
+        aria-label="Cenários práticos de transformação"
+        class="scenario-tablist"
+      >
+        @for (item of scenarios; track item.key; let idx = $index) {
+          <button
+            #tabBtn
+            type="button"
+            role="tab"
+            class="scenario-tab"
+            [id]="'scenario-tab-' + item.key"
+            [attr.aria-selected]="activeKey() === item.key"
+            [attr.tabindex]="activeKey() === item.key ? 0 : -1"
+            (click)="selectScenario(item.key)"
+            (keydown)="onTabKeydown($event, idx)"
+          >
+            {{ item.tabLabel }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="scenario-panels">
+      @for (item of scenarios; track item.key) {
+        <div
+          role="tabpanel"
+          class="scenario-tabpanel"
+          [attr.aria-labelledby]="'scenario-tab-' + item.key"
+          [attr.hidden]="activeKey() !== item.key ? 'until-found' : null"
+          [attr.tabindex]="activeKey() === item.key ? 0 : null"
+          (beforematch)="selectScenario(item.key)"
+        >
+          <div class="scenario-panel-inner">
+            <div class="row g-4 g-lg-5 align-items-center">
+              <div class="col-lg-7">
+                <figure class="scenario-media mb-0">
+                  <img
+                    [src]="item.imageUrl"
+                    [alt]="item.imageAlt"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="scenario-img"
+                  />
+                </figure>
+              </div>
+
+              <div class="col-lg-5">
+                <h3 class="subsection-title scenario-headline mb-4">{{ item.headline }}</h3>
+
+                <div class="scenario-comparison">
+                  <div class="scenario-row pb-3">
+                    <span class="scenario-state-label scenario-state-before">{{ item.beforeTitle }}</span>
+                    <p class="mb-0 mt-1 text-secondary">{{ item.beforeText }}</p>
+                  </div>
+
+                  <div class="scenario-row py-3 border-top">
+                    <span class="scenario-state-label scenario-state-after">{{ item.afterTitle }}</span>
+                    <p class="mb-0 mt-1 text-secondary">{{ item.afterText }}</p>
+                  </div>
+
+                  <div class="scenario-outcome py-3 border-top border-bottom mb-4 d-flex align-items-start gap-2">
+                    <app-icon name="check2-circle" class="text-success mt-1 flex-shrink-0" />
+                    <span class="text-dark fw-semibold">{{ item.outcome }}</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-brand px-4 py-3 d-inline-flex align-items-center gap-2"
+                  (click)="openScenarioInquiry(item.key)"
+                >
+                  <app-icon name="whatsapp" class="fs-5" />
+                  <span>{{ item.ctaLabel }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

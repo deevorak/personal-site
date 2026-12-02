@@ -19,73 +19,60 @@ export class SolutionsSection {
   readonly solutions: readonly SolutionItem[] = [
     {
       key: 'agentes-ia',
-      badge: 'Atendimento inteligente',
-      title: 'Agentes de IA para Atendimento',
+      title: 'Agentes de IA para atendimento',
       icon: 'robot',
       summary:
-        'Assistentes e fluxos inteligentes para tirar dúvidas, triar demandas, orientar clientes e agilizar o primeiro contato com regras e limites bem definidos.',
+        'Assistentes configurados para responder dúvidas, triar demandas e agilizar o primeiro contato com regras e limites bem definidos.',
       practicalResults: [
         'Respostas rápidas sobre serviços, horários, requisitos e orientações iniciais.',
         'Triagem organizada antes de encaminhar o cliente para a sua equipe.',
         'Limites claros do que a IA responde e quando acionar atendimento humano.',
       ],
       segmentExamples: 'Clínicas, escritórios, prestadores de serviços, comércios e atendimento local.',
-      ctaLabel: 'Conversar sobre Agentes de IA',
+      ctaLabel: 'Solicitar diagnóstico de IA',
     },
     {
       key: 'sites-corporativos',
-      badge: 'Presença digital',
-      title: 'Sites Corporativos',
+      title: 'Sites corporativos',
       icon: 'globe2',
       summary:
-        'Sites institucionais e páginas de apresentação claras, rápidas e responsivas para fortalecer a presença digital e gerar contatos.',
+        'Páginas institucionais rápidas, responsivas e otimizadas para fortalecer a credibilidade da empresa e gerar contatos qualificados.',
       practicalResults: [
         'Comunicação direta do que a empresa faz e por que vale conversar com você.',
-        'Layout rápido e legível em celulares, tablets e computadores.',
-        'Botões estratégicos para WhatsApp e e-mail sem distrações visuais.',
+        'Estrutura rápida e legível em celulares, tablets e computadores.',
+        'Caminhos estratégicos para WhatsApp e e-mail sem distrações visuais.',
       ],
-      segmentExamples: 'Empresas que buscam credibilidade profissional e conversão fora das redes sociais.',
-      ctaLabel: 'Conversar sobre Site Corporativo',
+      segmentExamples: 'Empresas que buscam autoridade profissional e captação além das redes sociais.',
+      ctaLabel: 'Solicitar diagnóstico de site',
     },
     {
       key: 'automacao-processos',
-      badge: 'Eficiência operacional',
-      title: 'Automação de Processos',
+      title: 'Automação de processos',
       icon: 'arrow-repeat',
       summary:
-        'Redução de tarefas repetitivas e manuais, conectando rotinas e tornando o dia a dia operacional mais fluido.',
+        'Eliminação de tarefas repetitivas e manuais, conectando sistemas e tornando o dia a dia operacional mais previsível.',
       practicalResults: [
         'Menos retrabalho copiando informações entre formulários, planilhas e atendimentos.',
         'Notificações, registros e encaminhamentos executados de forma automática.',
         'Mais tempo da equipe dedicado a vendas, entregas e atendimento estratégico.',
       ],
       segmentExamples: 'Rotinas administrativas, cadastros, aprovações, envios e fluxos internos.',
-      ctaLabel: 'Conversar sobre Automação',
+      ctaLabel: 'Solicitar diagnóstico de automação',
     },
     {
       key: 'sistemas-sob-medida',
-      badge: 'Operação personalizada',
-      title: 'Sistemas Completos sob Medida',
+      title: 'Sistemas completos sob medida',
       icon: 'layers',
       summary:
-        'Aplicações e soluções personalizadas quando a operação precisa de regras próprias, organização de dados ou fluxos específicos.',
+        'Aplicações web desenvolvidas para a realidade da sua operação quando ferramentas genéricas já não acompanham o crescimento.',
       practicalResults: [
-        'Ferramenta moldada ao processo real da empresa, em vez de adaptar o negócio a planilhas soltas.',
+        'Ferramenta moldada ao processo real da empresa, superando planilhas soltas.',
         'Organização segura de cadastros, históricos, pedidos ou atendimentos.',
-        'Base estruturada para crescer em etapas conforme o orçamento e a prioridade.',
+        'Base estruturada para evoluir em etapas conforme orçamento e prioridade.',
       ],
-      segmentExamples: 'Operações com regras particulares que ferramentas genéricas não atendem bem.',
-      ctaLabel: 'Conversar sobre Sistema sob Medida',
+      segmentExamples: 'Operações com regras particulares, permissões de acesso e dados críticos.',
+      ctaLabel: 'Solicitar diagnóstico de sistema',
     },
-  ];
-
-  readonly segments: readonly string[] = [
-    'Prestação de Serviços',
-    'Saúde e Clínicas',
-    'Escritórios e Consultorias',
-    'Comércio e Varejo',
-    'Pequenas Indústrias',
-    'Educação e Treinamentos',
   ];
 
   openTopicInquiry(topic: SolutionTopicKey): void {

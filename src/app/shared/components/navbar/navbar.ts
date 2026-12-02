@@ -27,11 +27,12 @@ export class Navbar implements OnInit, OnDestroy {
   readonly isScrolled = signal(false);
 
   readonly navLinks: readonly NavLinkItem[] = [
+    { id: 'impacto', label: 'Impacto' },
     { id: 'solucoes', label: 'Soluções' },
-    { id: 'por-que-trabalhar', label: 'Por que comigo' },
-    { id: 'tecnologias', label: 'Tecnologias' },
-    { id: 'como-funciona', label: 'Como funciona' },
-    { id: 'faq', label: 'FAQ' },
+    { id: 'por-que-trabalhar', label: 'Diferenciais' },
+    { id: 'tecnologias', label: 'Tecnologia' },
+    { id: 'como-funciona', label: 'Processo' },
+    { id: 'faq', label: 'Dúvidas' },
     { id: 'contato', label: 'Contato' },
   ];
 
@@ -41,7 +42,7 @@ export class Navbar implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (typeof window !== 'undefined') {
       this.scrollListener = () => {
-        this.isScrolled.set(window.scrollY > 12);
+        this.isScrolled.set(window.scrollY > 24);
       };
       window.addEventListener('scroll', this.scrollListener, { passive: true });
       this.scrollListener();

@@ -19,13 +19,13 @@ export class FaqSection {
       id: 'faq-segmentos',
       question: 'Você atende pequenas e médias empresas de qualquer segmento?',
       answer:
-        'Sim. Embora cada empresa tenha particularidades, os desafios de atendimento ao cliente, presença digital, automação de rotinas e organização de dados acontecem em todos os setores — de clínicas, escritórios e prestadores de serviços a comércios, escolas e pequenas indústrias. Na conversa inicial, entendo a sua operação antes de propor qualquer solução.',
+        'Sim. Embora cada empresa tenha particularidades, os desafios de atendimento ao cliente, presença digital, automação de rotinas e organização de dados acontecem em todos os setores, de clínicas, escritórios e prestadores de serviços a comércios, escolas e pequenas indústrias. Na conversa inicial, entendo a sua operação antes de propor qualquer solução.',
     },
     {
-      id: 'faq-pessoa-fisica',
-      question: 'Como funciona a contratação sendo profissional autônomo (pessoa física, sem CNPJ)?',
+      id: 'faq-contratacao',
+      question: 'Como funciona o formato de contratação e o pagamento?',
       answer:
-        'Atuo de forma totalmente transparente como profissional autônomo (pessoa física, sem CNPJ). Desde o início, combinamos com clareza o escopo, o cronograma por etapas, os valores e a forma de pagamento ou formalização compatível com a realidade da sua empresa — sem intermediários e com contato direto comigo durante todo o projeto.',
+        'O atendimento é conduzido diretamente por Carlos Rocha em atuação como profissional autônomo (pessoa física). Desde o início, formalizamos proposta clara com escopo fechado, cronograma por etapas e condições de pagamento alinhadas à rotina da sua empresa, garantindo contato direto do diagnóstico à entrega.',
     },
     {
       id: 'faq-agentes-ia',
@@ -37,7 +37,7 @@ export class FaqSection {
       id: 'faq-projeto-pronto',
       question: 'Preciso já ter todo o projeto desenhado antes de entrar em contato?',
       answer:
-        'Não. Basta saber qual problema ou gargalo deseja resolver — por exemplo, demora para responder clientes, tarefas repetitivas em planilhas ou um site que não gera contatos. A partir da conversa inicial, ajudo a organizar o fluxo, priorizar o que traz mais retorno primeiro e estruturar um plano realista.',
+        'Não. Basta saber qual problema ou gargalo deseja resolver, como demora para responder clientes, tarefas repetitivas em planilhas ou um site que não gera contatos. A partir da conversa inicial, ajudo a organizar o fluxo, priorizar o que traz mais retorno primeiro e estruturar um plano realista.',
     },
     {
       id: 'faq-prazos',
@@ -49,7 +49,7 @@ export class FaqSection {
       id: 'faq-evolucao',
       question: 'Posso começar com algo pontual, como um site ou automação, e evoluir depois?',
       answer:
-        'Sim, inclusive recomendo essa abordagem quando faz sentido para o momento da empresa. Podemos resolver primeiro o ponto mais urgente — como melhorar a página institucional ou automatizar um atendimento — e depois integrar novas automações, agentes de IA ou módulos sob medida.',
+        'Sim, inclusive recomendo essa abordagem quando faz sentido para o momento da empresa. Podemos resolver primeiro o ponto mais urgente, como melhorar a página institucional ou automatizar um atendimento, e depois integrar novas automações, agentes de IA ou módulos sob medida.',
     },
   ];
 }

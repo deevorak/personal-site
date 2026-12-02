@@ -18,7 +18,6 @@ export interface SolutionTopicOption {
 
 export interface SolutionItem {
   key: SolutionTopicKey;
-  badge: string;
   title: string;
   icon: IconName;
   summary: string;
@@ -27,11 +26,24 @@ export interface SolutionItem {
   ctaLabel: string;
 }
 
+export interface ImpactScenario {
+  key: SolutionTopicKey;
+  tabLabel: string;
+  headline: string;
+  imageUrl: string;
+  imageAlt: string;
+  beforeTitle: string;
+  beforeText: string;
+  afterTitle: string;
+  afterText: string;
+  outcome: string;
+  ctaLabel: string;
+}
+
 export interface DifferentiatorItem {
   icon: IconName;
   title: string;
   description: string;
-  tag: string;
 }
 
 export interface ProcessStep {
@@ -55,17 +67,9 @@ export interface TechItem {
   highlight?: boolean;
 }
 
-export interface TechChip {
-  name: string;
-  iconUrl?: string;
-  icon?: IconName;
-}
-
 export interface TechCategory {
   title: string;
   subtitle: string;
   icon: IconName;
-  badge: string;
   items: TechItem[];
 }
-

@@ -12,29 +12,29 @@ import { Icon } from '../../../../shared/components/icon/icon';
 export class HowItWorksSection {
   readonly steps: readonly ProcessStep[] = [
     {
-      stepNumber: '01',
-      title: 'Conversa inicial e entendimento do cenário',
+      stepNumber: '1',
+      title: 'Conversa inicial e diagnóstico',
       description:
         'Alinhamento rápido para entender como sua empresa atende hoje, onde estão os gargalos operacionais e qual resultado você espera alcançar.',
       outcome: 'Sem compromisso e sem termos técnicos desnecessários.',
     },
     {
-      stepNumber: '02',
-      title: 'Definição de escopo, etapas e proposta',
+      stepNumber: '2',
+      title: 'Definição de escopo e proposta',
       description:
-        'Organização clara do que será construído, divisão em entregas objetivas, prazos realistas e condições transparentes como profissional autônomo.',
+        'Organização clara do que será construído, divisão em entregas objetivas, prazos realistas e investimento transparente.',
       outcome: 'Previsibilidade do que entra em cada fase do projeto.',
     },
     {
-      stepNumber: '03',
+      stepNumber: '3',
       title: 'Desenvolvimento e validação',
       description:
         'Construção acompanhada de perto, com demonstrações práticas ao longo do processo para validar textos, fluxos e regras junto à sua equipe.',
       outcome: 'Ajustes em tempo hábil para aderência total à operação.',
     },
     {
-      stepNumber: '04',
-      title: 'Publicação, ajustes e próximos passos',
+      stepNumber: '4',
+      title: 'Publicação e próximos passos',
       description:
         'Entrada em produção assistida, orientações objetivas de uso para o time, refinamentos pós-lançamento e suporte para futuras evoluções.',
       outcome: 'Solução no ar com tranquilidade e autonomia para a empresa.',

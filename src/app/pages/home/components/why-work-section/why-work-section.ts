@@ -16,31 +16,27 @@ export class WhyWorkSection {
   readonly differentiators: readonly DifferentiatorItem[] = [
     {
       icon: 'award',
-      tag: 'Experiência comprovada',
-      title: 'Mais de 20 anos em desenvolvimento corporativo',
+      title: 'Mais de 20 anos em engenharia corporativa',
       description:
-        'Vivência sólida em projetos reais de empresas, garantindo escolhas técnicas maduras, estáveis e fáceis de manter no longo prazo.',
+        'Vivência consolidada em projetos críticos de empresas, garantindo arquitetura madura, código estável e evolução sustentável no longo prazo.',
     },
     {
       icon: 'people',
-      tag: 'Atendimento ao cidadão',
       title: 'Clareza de fluxo herdada de sistemas públicos',
       description:
-        'Atuação em empresa pública com sistemas voltados ao atendimento do cidadão — onde organização de jornada, linguagem simples e confiabilidade são essenciais.',
+        'Experiência em sistemas voltados ao atendimento ao cidadão, onde organização de jornada, linguagem simples e confiabilidade são indispensáveis.',
     },
     {
       icon: 'person-check',
-      tag: 'Atuação transparente',
-      title: 'Profissional autônomo (Pessoa Física, sem CNPJ)',
+      title: 'Contato direto com quem projeta e desenvolve',
       description:
-        'Relação direta com quem analisa, projeta e programa. Transparência total sobre formato de contratação, escopo e prioridades, sem camadas comerciais.',
+        'Alinhamento objetivo do diagnóstico à publicação, sem intermediários comerciais nem perda de contexto entre o que foi combinado e o que vai para o ar.',
     },
     {
       icon: 'compass',
-      tag: 'Visão de negócio',
-      title: 'Foco em resolver problemas reais, sem jargões',
+      title: 'Foco em resultado operacional, sem jargões',
       description:
-        'A conversa é sempre traduzida para o impacto na rotina da sua empresa: reduzir gargalos, responder melhor os clientes e organizar dados.',
+        'Cada decisão técnica é traduzida para impacto real na rotina da empresa: atender mais rápido, eliminar retrabalho e organizar dados.',
     },
   ];
 }

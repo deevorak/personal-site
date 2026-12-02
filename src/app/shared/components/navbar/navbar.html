@@ -1,4 +1,8 @@
-<header class="site-header sticky-top" [class.is-scrolled]="isScrolled()">
+<header
+  class="site-header"
+  [class.is-scrolled]="isScrolled()"
+  [class.is-menu-open]="!isMenuCollapsed()"
+>
   <nav class="navbar navbar-expand-xl py-2 py-lg-3" aria-label="Navegação principal">
     <div class="container">
       <a
@@ -6,33 +10,30 @@
         href="#inicio"
         (click)="navigateTo('inicio', $event)"
       >
-        @if (themeService.isDark()) {
-          <picture class="brand-logo-picture">
-            <source srcset="brand/logo-horizontal.webp" type="image/webp" />
-            <img
-              src="brand/logo-horizontal.png"
-              alt="Carlos Rocha Consultoria em TI"
-              width="208"
-              height="54"
-              fetchpriority="high"
-              decoding="async"
-              class="brand-logo-img"
-            />
-          </picture>
-        } @else {
-          <picture class="brand-logo-picture">
-            <source srcset="brand/logo-horizontal-light.webp" type="image/webp" />
-            <img
-              src="brand/logo-horizontal-light.png"
-              alt="Carlos Rocha Consultoria em TI"
-              width="208"
-              height="54"
-              fetchpriority="high"
-              decoding="async"
-              class="brand-logo-img"
-            />
-          </picture>
-        }
+        <picture class="brand-logo-picture brand-logo-dark">
+          <source srcset="brand/logo-horizontal.webp" type="image/webp" />
+          <img
+            src="brand/logo-horizontal.png"
+            alt="Carlos Rocha Consultoria em TI"
+            width="208"
+            height="54"
+            fetchpriority="high"
+            decoding="async"
+            class="brand-logo-img"
+          />
+        </picture>
+        <picture class="brand-logo-picture brand-logo-light">
+          <source srcset="brand/logo-horizontal-light.webp" type="image/webp" />
+          <img
+            src="brand/logo-horizontal-light.png"
+            alt="Carlos Rocha Consultoria em TI"
+            width="208"
+            height="56"
+            fetchpriority="high"
+            decoding="async"
+            class="brand-logo-img"
+          />
+        </picture>
       </a>
 
       <button
@@ -43,7 +44,7 @@
         aria-label="Alternar menu de navegação"
         (click)="toggleMenu()"
       >
-        <app-icon [name]="isMenuCollapsed() ? 'list' : 'x-lg'" class="fs-4 text-dark" />
+        <app-icon [name]="isMenuCollapsed() ? 'list' : 'x-lg'" class="fs-4 navbar-toggler-icon-svg" />
       </button>
 
       <div id="mainNavbarNav" class="collapse navbar-collapse" [ngbCollapse]="isMenuCollapsed()">
@@ -72,11 +73,11 @@
           >
             <span class="theme-option-when-light d-inline-flex align-items-center gap-2">
               <app-icon name="moon-stars" />
-              <span><span class="visually-hidden">Ativar </span><span class="theme-toggle-text">tema escuro</span></span>
+              <span><span class="visually-hidden">Ativar </span><span class="theme-toggle-text">Tema escuro</span></span>
             </span>
             <span class="theme-option-when-dark d-inline-flex align-items-center gap-2">
               <app-icon name="sun" />
-              <span><span class="visually-hidden">Ativar </span><span class="theme-toggle-text">tema claro</span></span>
+              <span><span class="visually-hidden">Ativar </span><span class="theme-toggle-text">Tema claro</span></span>
             </span>
           </button>
         </div>
