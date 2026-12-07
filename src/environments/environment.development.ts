@@ -5,5 +5,7 @@ export const environment = {
   whatsappNumber: '5551992429952',
   whatsappDisplay: '+55 51 99242-9952',
   email: 'contato@rocha-consultoria.tech',
+  instagramHandle: 'rocha_consultoria_ti',
+  instagramUrl: 'https://www.instagram.com/rocha_consultoria_ti/',
   siteUrl: 'http://localhost:4200/',
 };

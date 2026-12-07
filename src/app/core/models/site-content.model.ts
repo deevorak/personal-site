@@ -5,7 +5,8 @@ export type SolutionTopicKey =
   | 'agentes-ia'
   | 'sites-corporativos'
   | 'automacao-processos'
-  | 'sistemas-sob-medida';
+  | 'sistemas-sob-medida'
+  | 'case-synapse';
 
 export type CopyFeedbackState = 'idle' | 'copied' | 'failed';
 
@@ -72,4 +73,28 @@ export interface TechCategory {
   subtitle: string;
   icon: IconName;
   items: TechItem[];
+}
+
+export interface SynapseMetric {
+  value: string;
+  label: string;
+}
+
+export interface SynapseScreenItem {
+  key: string;
+  tabLabel: string;
+  screenTitle: string;
+  headline: string;
+  description: string;
+  highlights: string[];
+  impact: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+export interface SynapsePilotStep {
+  stepNumber: string;
+  phase: string;
+  title: string;
+  description: string;
 }

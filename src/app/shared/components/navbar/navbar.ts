@@ -29,6 +29,7 @@ export class Navbar implements OnInit, OnDestroy {
   readonly navLinks: readonly NavLinkItem[] = [
     { id: 'impacto', label: 'Impacto' },
     { id: 'solucoes', label: 'Soluções' },
+    { id: 'case-synapse', label: 'Case Synapse' },
     { id: 'por-que-trabalhar', label: 'Diferenciais' },
     { id: 'tecnologias', label: 'Tecnologia' },
     { id: 'como-funciona', label: 'Processo' },

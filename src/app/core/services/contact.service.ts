@@ -20,6 +20,9 @@ export class ContactService {
   readonly whatsappDisplay = environment.whatsappDisplay;
   readonly email = environment.email;
   readonly emailHref = `mailto:${environment.email}`;
+  readonly instagramHandle = environment.instagramHandle;
+  readonly instagramDisplay = `@${environment.instagramHandle}`;
+  readonly instagramUrl = environment.instagramUrl;
 
   readonly topicOptions: readonly SolutionTopicOption[] = [
     {
@@ -56,6 +59,13 @@ export class ContactService {
       shortLabel: 'Sistemas sob Medida',
       defaultMessage:
         'Olá, Carlos! Preciso avaliar o desenvolvimento de um sistema sob medida para organizar regras, dados e fluxos próprios da minha operação.',
+    },
+    {
+      key: 'case-synapse',
+      label: 'Demonstração do Synapse Help Desk B2B',
+      shortLabel: 'Case Synapse',
+      defaultMessage:
+        'Olá, Carlos! Vi o case do Synapse Help Desk B2B no seu site e gostaria de agendar uma demonstração prática para avaliar uma implantação semelhante na minha operação.',
     },
   ];
 

@@ -74,6 +74,32 @@
               </span>
             </div>
           </div>
+
+          <div class="contact-card-divider pt-3 mt-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+            <div>
+              <span class="small fw-semibold email-label d-block mb-1">
+                Acompanhe também no Instagram
+              </span>
+              <a
+                class="subsection-title text-white text-decoration-none d-inline-block mb-0"
+                [href]="contactService.instagramUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ contactService.instagramDisplay }}
+              </a>
+            </div>
+
+            <a
+              class="btn btn-outline-cyan-dark btn-sm px-3 py-2 d-inline-flex align-items-center gap-2 align-self-start align-self-sm-center"
+              [href]="contactService.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon name="instagram" />
+              <span>Abrir Instagram</span>
+            </a>
+          </div>
         </div>
       </div>
 

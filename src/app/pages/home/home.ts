@@ -3,6 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { HeroSection } from './components/hero-section/hero-section';
 import { ImpactScenariosSection } from './components/impact-scenarios-section/impact-scenarios-section';
 import { SolutionsSection } from './components/solutions-section/solutions-section';
+import { SynapseCaseSection } from './components/synapse-case-section/synapse-case-section';
 import { WhyWorkSection } from './components/why-work-section/why-work-section';
 import { TechStackSection } from './components/tech-stack-section/tech-stack-section';
 import { HowItWorksSection } from './components/how-it-works-section/how-it-works-section';
@@ -16,6 +17,7 @@ import { ContactSection } from './components/contact-section/contact-section';
     HeroSection,
     ImpactScenariosSection,
     SolutionsSection,
+    SynapseCaseSection,
     WhyWorkSection,
     TechStackSection,
     HowItWorksSection,

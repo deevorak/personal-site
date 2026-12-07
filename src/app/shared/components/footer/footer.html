@@ -37,6 +37,11 @@
             </a>
           </li>
           <li>
+            <a class="footer-link" href="#case-synapse" (click)="navigateTo('case-synapse', $event)">
+              Case Synapse Help Desk
+            </a>
+          </li>
+          <li>
             <a
               class="footer-link"
               href="#por-que-trabalhar"
@@ -117,6 +122,17 @@
                 {{ contactService.emailAnnouncement() }}
               </span>
             </span>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <app-icon name="instagram" class="footer-accent-cyan fs-6" />
+            <a
+              class="footer-link fw-medium"
+              [href]="contactService.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ contactService.instagramDisplay }}
+            </a>
           </li>
         </ul>
       </div>
