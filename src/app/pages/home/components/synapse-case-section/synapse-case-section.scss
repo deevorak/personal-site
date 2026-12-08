@@ -15,7 +15,7 @@
 }
 
 .synapse-metric-cell {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-card);
   padding: 1.125rem 1rem;
 
   @media (min-width: 992px) {
@@ -125,7 +125,7 @@
 
 .synapse-frame {
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-card);
 }
 
 .synapse-frame-bar {

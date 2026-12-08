@@ -4,11 +4,12 @@ import { SolutionItem, SolutionTopicKey } from '../../../../core/models/site-con
 import { ContactService } from '../../../../core/services/contact.service';
 import { WhatsappModal } from '../../../../shared/components/whatsapp-modal/whatsapp-modal';
 import { Icon } from '../../../../shared/components/icon/icon';
+import { SynapseCaseSection } from '../synapse-case-section/synapse-case-section';
 
 @Component({
   selector: 'app-solutions-section',
   standalone: true,
-  imports: [Icon],
+  imports: [Icon, SynapseCaseSection],
   templateUrl: './solutions-section.html',
   styleUrl: './solutions-section.scss',
 })
