@@ -1,6 +1,8 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { NavigationEnd, Router } from '@angular/router';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { Subscription, filter } from 'rxjs';
 import { ContactService } from '../../../core/services/contact.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { Icon } from '../icon/icon';
@@ -21,6 +23,7 @@ export class Navbar implements OnInit, OnDestroy {
   readonly contactService = inject(ContactService);
   readonly themeService = inject(ThemeService);
   private readonly document = inject(DOCUMENT);
+  private readonly router = inject(Router);
 
   readonly isMenuCollapsed = signal(true);
   readonly activeSection = signal<string>('inicio');
@@ -36,51 +39,38 @@ export class Navbar implements OnInit, OnDestroy {
     { id: 'contato', label: 'Contato' },
   ];
 
-  private observer?: IntersectionObserver;
+  private readonly sectionIds: readonly string[] = ['inicio', ...this.navLinks.map((item) => item.id)];
   private scrollListener?: () => void;
+  private rafId?: number;
+  private routerSub?: Subscription;
 
   ngOnInit(): void {
-    if (typeof window !== 'undefined') {
-      this.scrollListener = () => {
-        this.isScrolled.set(window.scrollY > 24);
-      };
-      window.addEventListener('scroll', this.scrollListener, { passive: true });
-      this.scrollListener();
-    }
+    if (typeof window === 'undefined') return;
 
-    if (typeof IntersectionObserver !== 'undefined') {
-      const sectionIds = ['inicio', ...this.navLinks.map((item) => item.id)];
-      this.observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          if (visible.length > 0 && visible[0].target.id) {
-            this.activeSection.set(visible[0].target.id);
-          }
-        },
-        {
-          rootMargin: '-25% 0px -55% 0px',
-          threshold: [0.1, 0.35],
-        }
-      );
+    this.scrollListener = () => this.scheduleScrollUpdate();
+    window.addEventListener('scroll', this.scrollListener, { passive: true });
+    window.addEventListener('resize', this.scrollListener, { passive: true });
 
-      setTimeout(() => {
-        for (const id of sectionIds) {
-          const el = this.document.getElementById(id);
-          if (el) {
-            this.observer?.observe(el);
-          }
-        }
-      }, 150);
-    }
+    this.routerSub = this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => this.scheduleScrollUpdate());
+
+    this.updateScrollState();
+    this.scheduleScrollUpdate();
   }
 
   ngOnDestroy(): void {
-    this.observer?.disconnect();
-    if (typeof window !== 'undefined' && this.scrollListener) {
-      window.removeEventListener('scroll', this.scrollListener);
+    if (typeof window !== 'undefined') {
+      if (this.scrollListener) {
+        window.removeEventListener('scroll', this.scrollListener);
+        window.removeEventListener('resize', this.scrollListener);
+      }
+      if (this.rafId !== undefined) {
+        window.cancelAnimationFrame(this.rafId);
+        this.rafId = undefined;
+      }
     }
+    this.routerSub?.unsubscribe();
   }
 
   toggleMenu(): void {
@@ -92,5 +82,51 @@ export class Navbar implements OnInit, OnDestroy {
     this.isMenuCollapsed.set(true);
     this.activeSection.set(sectionId);
     this.contactService.scrollToSection(sectionId);
+  }
+
+  private scheduleScrollUpdate(): void {
+    if (typeof window === 'undefined' || this.rafId !== undefined) return;
+
+    this.rafId = window.requestAnimationFrame(() => {
+      this.rafId = undefined;
+      this.updateScrollState();
+    });
+  }
+
+  private updateScrollState(): void {
+    this.isScrolled.set(window.scrollY > 24);
+    this.updateActiveSection();
+  }
+
+  private updateActiveSection(): void {
+    const sections: HTMLElement[] = [];
+    for (const id of this.sectionIds) {
+      const el = this.document.getElementById(id);
+      if (el) {
+        sections.push(el);
+      }
+    }
+    if (sections.length === 0) return;
+
+    const docEl = this.document.documentElement;
+    if (
+      window.scrollY > 24 &&
+      docEl.scrollHeight > window.innerHeight &&
+      window.scrollY + window.innerHeight >= docEl.scrollHeight - 2
+    ) {
+      this.activeSection.set(sections[sections.length - 1].id);
+      return;
+    }
+
+    const activationOffset = Math.min(Math.max(120, window.innerHeight * 0.25), 240);
+    let currentId = sections[0].id;
+
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= activationOffset) {
+        currentId = section.id;
+      }
+    }
+
+    this.activeSection.set(currentId);
   }
 }
