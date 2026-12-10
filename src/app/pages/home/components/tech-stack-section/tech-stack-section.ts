@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TechCategory } from '../../../../core/models/site-content.model';
+import { TechBusinessBenefit, TechCategory } from '../../../../core/models/site-content.model';
 import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
@@ -10,6 +10,27 @@ import { Icon } from '../../../../shared/components/icon/icon';
   styleUrl: './tech-stack-section.scss',
 })
 export class TechStackSection {
+  readonly businessBenefits: readonly TechBusinessBenefit[] = [
+    {
+      icon: 'sliders',
+      title: 'Custo previsível e enxuto',
+      description:
+        'Roda em servidor próprio sob medida, sem mensalidades crescentes por usuário ou por volume de execuções.',
+    },
+    {
+      icon: 'shield-check',
+      title: 'Segurança corporativa desde o dia 1',
+      description:
+        'Controle de acesso, isolamento de dados e histórico rastreável sem improvisos ou ferramentas frágeis.',
+    },
+    {
+      icon: 'layers',
+      title: 'Zero aprisionamento (vendor lock-in)',
+      description:
+        'Tecnologias abertas e consolidadas no mercado: o código e a infraestrutura pertencem à sua empresa.',
+    },
+  ];
+
   readonly categories: readonly TechCategory[] = [
     {
       title: 'Backend corporativo e segurança de acesso',

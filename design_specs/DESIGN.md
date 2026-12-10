@@ -84,28 +84,28 @@ typography:
     fontWeight: '600'
     lineHeight: 24px
   body-lg:
-    fontFamily: JetBrains Mono
+    fontFamily: Plus Jakarta Sans
     fontSize: 16px
     fontWeight: '400'
     lineHeight: 26px
   body-md:
-    fontFamily: JetBrains Mono
+    fontFamily: Plus Jakarta Sans
     fontSize: 14px
     fontWeight: '400'
     lineHeight: 22px
   body-sm:
-    fontFamily: JetBrains Mono
+    fontFamily: Plus Jakarta Sans
     fontSize: 12px
     fontWeight: '400'
     lineHeight: 18px
   label-lg:
-    fontFamily: JetBrains Mono
+    fontFamily: Plus Jakarta Sans
     fontSize: 14px
     fontWeight: '600'
     lineHeight: 20px
     letterSpacing: 0.04em
   label-sm:
-    fontFamily: JetBrains Mono
+    fontFamily: Plus Jakarta Sans
     fontSize: 11px
     fontWeight: '500'
     lineHeight: 16px
@@ -124,7 +124,7 @@ spacing:
 
 This design system establishes a sharp, high-tech engineering aesthetic tailored for **Carlos Rocha Consultoria em TI**. Designed for enterprise decision-makers, CTOs, and technical teams, the interface evokes authority, precision, and forward-looking reliability.
 
-Drawing from **High-Contrast / Bold** and **Corporate / Modern** movements with an experimental technical edge, the visual language pairs deep navy-slate canvases with luminous cyan and electric blue accents. Zero-radius geometry (`0px`) and monospaced technical typography reinforce the sensation of architectural stability and engineering rigor—sober, trustworthy, and unmistakably modern.
+Drawing from **High-Contrast / Bold** and **Corporate / Modern** movements with an experimental technical edge, the visual language pairs deep navy-slate canvases with luminous cyan and electric blue accents. Zero-radius geometry (`0px`) and crisp geometric/humanist typography reinforce the sensation of architectural stability and engineering rigor—sober, trustworthy, and unmistakably modern.
 
 ## Colors
 
@@ -137,10 +137,10 @@ The palette is anchored in a deep navy-slate dark mode (`#0D1526` base canvas, `
 
 ## Typography
 
-Typography pairs **Sora** for geometric, high-impact display headlines with **JetBrains Mono** for technical precision in body copy, metrics, and UI labels.
+Typography pairs **Sora** for geometric, high-impact display headlines with **Plus Jakarta Sans** (using `tabular-nums` for aligned metrics and SLAs) for high readability in body copy and UI labels.
 
 - **Headlines (`Sora`):** Bold and SemiBold weights with tight negative tracking (`-0.01em` to `-0.02em`) command attention on hero sections, service titles, and architectural overviews. On mobile viewports, `headline-lg-mobile` scales down to `32px` to preserve hierarchy without wrapping issues.
-- **Body & Labels (`JetBrains Mono`):** Monospaced clarity ensures effortless scanning of technical specifications, SLAs, code snippets, and tabular data. Uppercase `label-sm` and `label-lg` tokens use expanded letter-spacing (`0.04em`–`0.08em`) for crisp, engineering-grade categorization.
+- **Body & Labels (`Plus Jakarta Sans`):** Clean humanist sans-serif clarity ensures effortless reading across landing sections, specifications, SLAs (`tabular-nums`), and technical copy. Uppercase `label-sm` and `label-lg` tokens use expanded letter-spacing (`0.04em`–`0.08em`) for crisp, engineering-grade categorization.
 
 ## Layout & Spacing
 
@@ -164,9 +164,9 @@ All UI elements adhere strictly to **sharp `0px` corners** (`roundedness: 0`). B
 
 ## Components
 
-- **Buttons:** Sharp `0px` corners with `JetBrains Mono` uppercase labels (`label-lg`). Primary buttons use `#38BDF8` fill with `#0D1526` dark text for maximum contrast; secondary buttons use transparent backgrounds with `1px solid #38BDF8` borders and `#38BDF8` text.
+- **Buttons:** Sharp `0px` corners with `Plus Jakarta Sans` labels (`label-lg`). Primary buttons use `#38BDF8` fill with `#0D1526` dark text for maximum contrast; secondary buttons use transparent backgrounds with `1px solid #38BDF8` borders and `#38BDF8` text.
 - **Chips & Status Badges:** `0px` rectangular tags with `1px solid` borders (`#2DD4BF` for active/operational states, `#334155` for neutral metadata) and `space-xs` / `space-sm` internal padding.
 - **Cards:** `#1E293B` surface fill, `1px solid #334155` border, `space-lg` internal padding, and a `2px` top accent bar in `#38BDF8` or `#2DD4BF` to denote service categories.
-- **Input Fields:** `#0D1526` background, `1px solid #334155` border, `0px` radius, and `JetBrains Mono` text. Focus states transition the border to `#38BDF8` with a subtle `0 0 0 1px #38BDF8` ring.
+- **Input Fields:** `#0D1526` background, `1px solid #334155` border, `0px` radius, and `Plus Jakarta Sans` text. Focus states transition the border to `#38BDF8` with a subtle `0 0 0 1px #38BDF8` ring.
 - **Checkboxes & Radio Buttons:** Sharp `0px` squares/indicators with `1px solid #475569` borders, filling with `#38BDF8` and a `#0D1526` checkmark when selected.
-- **Lists & Data Tables:** Separated by `1px solid #1E293B` horizontal hairlines, using `JetBrains Mono` for aligned numerical metrics, SLAs, and technical specifications.
+- **Lists & Data Tables:** Separated by `1px solid #1E293B` horizontal hairlines, using `Plus Jakarta Sans` with `tabular-nums` for aligned numerical metrics, SLAs, and technical specifications.

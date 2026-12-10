@@ -1,0 +1,30 @@
+.privacy-section {
+  padding-top: calc(5.5rem + 3rem);
+  padding-bottom: 4.5rem;
+
+  @media (min-width: 992px) {
+    padding-top: calc(6rem + 3.5rem);
+    padding-bottom: 6.5rem;
+  }
+}
+
+.privacy-content {
+  max-width: 52rem;
+}
+
+.privacy-back-link {
+  color: var(--accent-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.privacy-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: 0px;
+}

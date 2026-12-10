@@ -1,0 +1,137 @@
+<section class="privacy-section section-canvas" aria-labelledby="privacy-heading">
+  <div class="container">
+    <div class="privacy-content mx-auto">
+      <div class="mb-4">
+        <a routerLink="/" class="privacy-back-link d-inline-flex align-items-center gap-2 small fw-semibold">
+          <span aria-hidden="true">←</span>
+          <span>Voltar para a página inicial</span>
+        </a>
+      </div>
+
+      <header class="mb-5 pb-4 border-bottom">
+        <div class="d-inline-flex align-items-center gap-2 small fw-semibold text-primary mb-2">
+          <app-icon name="shield-check" />
+          <span>Transparência e conformidade com a Lei nº 13.709/2018 (LGPD)</span>
+        </div>
+        <h1 id="privacy-heading" class="section-title mb-3">
+          Política de Privacidade e LGPD
+        </h1>
+        <p class="section-lead mb-2">
+          Este documento explica de forma objetiva quais dados são tratados neste site institucional
+          e nos atendimentos realizados pela consultoria.
+        </p>
+        <p class="small text-muted mb-0">Última atualização: 09/12/2026</p>
+      </header>
+
+      <div class="d-flex flex-column gap-4">
+        <article class="privacy-card p-4 p-lg-5">
+          <h2 class="subsection-title mb-3">1. Controlador e canais oficiais</h2>
+          <p class="text-secondary mb-2">
+            O site <strong>rocha-consultoria.tech</strong> é mantido por
+            <strong>{{ contactService.ownerName }}</strong> ({{ contactService.ownerRole }}), em
+            atuação como profissional autônomo (pessoa física), com base em Porto Alegre/RS e
+            atendimento remoto para todo o Brasil.
+          </p>
+          <p class="text-secondary mb-0">
+            Para qualquer solicitação relacionada à privacidade e à proteção de dados pessoais,
+            utilize o e-mail
+            <a [href]="contactService.emailHref" class="fw-semibold">{{ contactService.email }}</a>
+            ou o WhatsApp {{ contactService.whatsappDisplay }}.
+          </p>
+        </article>
+
+        <article class="privacy-card p-4 p-lg-5">
+          <h2 class="subsection-title mb-3">2. Dados coletados e ausência de cookies publicitários</h2>
+          <p class="text-secondary mb-3">
+            Este site adota coleta mínima e <strong>não utiliza cookies de rastreamento, pixels de
+            anúncios ou perfilamento comportamental</strong>:
+          </p>
+          <ul class="list-unstyled d-flex flex-column gap-2 text-secondary mb-0">
+            <li class="d-flex align-items-start gap-2">
+              <app-icon name="check2-circle" class="text-primary mt-1 flex-shrink-0" />
+              <span>
+                <strong>Preferência visual local:</strong> o navegador grava apenas a chave
+                <code>color-scheme</code> no <code>localStorage</code> para lembrar sua escolha de
+                tema claro ou escuro.
+              </span>
+            </li>
+            <li class="d-flex align-items-start gap-2">
+              <app-icon name="check2-circle" class="text-primary mt-1 flex-shrink-0" />
+              <span>
+                <strong>Métricas técnicas sem cookies:</strong> utilizamos Cloudflare Web Analytics
+                de forma agregada e anônima para acompanhar visualizações de página e desempenho
+                (Core Web Vitals), sem identificar visitantes individualmente.
+              </span>
+            </li>
+            <li class="d-flex align-items-start gap-2">
+              <app-icon name="check2-circle" class="text-primary mt-1 flex-shrink-0" />
+              <span>
+                <strong>Contato voluntário:</strong> ao iniciar conversa por WhatsApp ou e-mail, são
+                tratados apenas o nome, telefone/e-mail e as informações de negócio que você optar
+                por compartilhar.
+              </span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="privacy-card p-4 p-lg-5">
+          <h2 class="subsection-title mb-3">3. Finalidade e base legal (Lei nº 13.709/2018)</h2>
+          <p class="text-secondary mb-2">
+            Os dados fornecidos voluntariamente no contato comercial têm como finalidade exclusiva:
+            responder dúvidas, realizar diagnósticos iniciais, elaborar propostas de escopo e
+            executar contratos de prestação de serviços (art. 7º, inciso V e IX da LGPD).
+          </p>
+          <p class="text-secondary mb-0">
+            Seus dados de contato <strong>nunca são vendidos, cedidos ou compartilhados</strong> com
+            terceiros para fins de marketing ou listas comerciais.
+          </p>
+        </article>
+
+        <article class="privacy-card p-4 p-lg-5">
+          <h2 class="subsection-title mb-3">
+            4. Privacidade nos projetos de Agentes de IA, automação e sistemas
+          </h2>
+          <p class="text-secondary mb-2">
+            Nos projetos contratados, as bases de conhecimento (RAG), fluxos em n8n em VPS própria
+            e sistemas web sob medida são implantados com isolamento na infraestrutura do próprio
+            cliente, controle de acesso e rastreabilidade.
+          </p>
+          <p class="text-secondary mb-0">
+            As integrações com WhatsApp seguem a <strong>API Oficial do WhatsApp Business (Meta)</strong>,
+            respeitando regras de consentimento, limites de envio e segurança operacional do número
+            da empresa contratante.
+          </p>
+        </article>
+
+        <article class="privacy-card p-4 p-lg-5">
+          <h2 class="subsection-title mb-3">5. Retenção, segurança e direitos do titular</h2>
+          <p class="text-secondary mb-2">
+            As informações trocadas durante atendimentos e propostas são mantidas apenas pelo tempo
+            necessário ao relacionamento comercial, à execução contratual ou ao cumprimento de
+            obrigações legais e fiscais.
+          </p>
+          <p class="text-secondary mb-0">
+            Em conformidade com o art. 18 da LGPD, você pode solicitar a qualquer momento a
+            confirmação de tratamento, acesso, correção ou eliminação de seus dados pessoais pelo
+            e-mail <a [href]="contactService.emailHref" class="fw-semibold">{{ contactService.email }}</a>.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-5 pt-4 border-top d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3">
+        <a routerLink="/" class="btn btn-outline-slate px-4 py-2 d-inline-flex align-items-center justify-content-center gap-2">
+          <span aria-hidden="true">←</span>
+          <span>Voltar para a Home</span>
+        </a>
+
+        <a
+          [href]="contactService.emailHref"
+          class="btn btn-brand px-4 py-2 d-inline-flex align-items-center justify-content-center gap-2"
+        >
+          <app-icon name="envelope" />
+          <span>Falar sobre privacidade por e-mail</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

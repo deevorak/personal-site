@@ -30,5 +30,33 @@
         </div>
       }
     </div>
+
+    <div class="entry-formats mt-5 pt-5 border-top">
+      <div class="process-header mb-4">
+        <h3 class="subsection-title entry-formats-heading mb-2">
+          Formatos de entrada: comece pelo que traz retorno primeiro
+        </h3>
+        <p class="text-secondary mb-0">
+          Você não precisa começar por um projeto grande. O escopo é adaptado ao momento da sua
+          empresa, da primeira automação à evolução de um sistema completo.
+        </p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-lg-3 g-4">
+        @for (format of entryFormats; track format.title) {
+          <div class="col">
+            <article class="entry-format-item h-100 p-4 d-flex flex-column">
+              <span class="entry-format-badge tabular-nums mb-2">{{ format.badge }}</span>
+              <h4 class="subsection-title mb-2">{{ format.title }}</h4>
+              <p class="text-secondary mb-3">{{ format.description }}</p>
+              <div class="mt-auto pt-3 border-top small fw-semibold text-secondary d-flex align-items-start gap-2">
+                <app-icon name="check2-circle" class="entry-format-check mt-1 flex-shrink-0" />
+                <span>{{ format.highlight }}</span>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+    </div>
   </div>
 </section>

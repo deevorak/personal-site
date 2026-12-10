@@ -5,10 +5,21 @@
         Tecnologias consolidadas para sistemas feitos para durar
       </h2>
       <p class="section-lead mb-0">
-        Por trás de uma operação simples para a sua equipe, utilizo ferramentas adotadas por
-        grandes ambientes corporativos, dimensionadas na medida exata para não gerar custos
-        desnecessários nem aprisionar o seu negócio.
+        Arquitetura escolhida para rodar em servidor próprio enxuto, sem travar em licenças caras
+        por usuário e com segurança corporativa desde o dia 1.
       </p>
+    </div>
+
+    <div class="tech-benefits-grid mb-5" aria-label="Benefícios práticos da arquitetura">
+      @for (benefit of businessBenefits; track benefit.title) {
+        <div class="tech-benefit-cell">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <app-icon [name]="benefit.icon" class="tech-benefit-icon flex-shrink-0" />
+            <h3 class="subsection-title tech-benefit-title mb-0">{{ benefit.title }}</h3>
+          </div>
+          <p class="small text-secondary mb-0">{{ benefit.description }}</p>
+        </div>
+      }
     </div>
 
     <div class="row row-cols-1 row-cols-lg-2 g-4 g-xl-5">

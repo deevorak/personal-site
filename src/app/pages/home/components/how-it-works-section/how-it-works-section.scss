@@ -21,3 +21,25 @@
   height: 1px;
   background-color: var(--border-subtle);
 }
+
+.entry-formats-heading {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.entry-format-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--accent-secondary);
+  border-radius: 0px;
+}
+
+.entry-format-badge {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.entry-format-check {
+  color: var(--accent-secondary);
+}

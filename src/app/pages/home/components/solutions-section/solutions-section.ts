@@ -4,12 +4,11 @@ import { SolutionItem, SolutionTopicKey } from '../../../../core/models/site-con
 import { ContactService } from '../../../../core/services/contact.service';
 import { WhatsappModal } from '../../../../shared/components/whatsapp-modal/whatsapp-modal';
 import { Icon } from '../../../../shared/components/icon/icon';
-import { SynapseCaseSection } from '../synapse-case-section/synapse-case-section';
 
 @Component({
   selector: 'app-solutions-section',
   standalone: true,
-  imports: [Icon, SynapseCaseSection],
+  imports: [Icon],
   templateUrl: './solutions-section.html',
   styleUrl: './solutions-section.scss',
 })
@@ -23,11 +22,11 @@ export class SolutionsSection {
       title: 'Agentes de IA para atendimento',
       icon: 'robot',
       summary:
-        'Assistentes configurados para responder dúvidas, triar demandas e agilizar o primeiro contato com regras e limites bem definidos.',
+        'Assistentes integrados via API Oficial do WhatsApp Business (Meta), configurados para responder dúvidas, triar demandas e respeitar a LGPD com regras e limites bem definidos.',
       practicalResults: [
-        'Respostas rápidas sobre serviços, horários, requisitos e orientações iniciais.',
-        'Triagem organizada antes de encaminhar o cliente para a sua equipe.',
-        'Limites claros do que a IA responde e quando acionar atendimento humano.',
+        'Integração pela API Oficial do WhatsApp Business (Meta), evitando riscos de bloqueio do número.',
+        'Respostas rápidas baseadas na documentação real da empresa, com tratamento de dados aderente à LGPD.',
+        'Triagem organizada e critérios claros de quando acionar o atendimento humano, sem improvisos.',
       ],
       segmentExamples: 'Clínicas, escritórios, prestadores de serviços, comércios e atendimento local.',
       ctaLabel: 'Solicitar diagnóstico de IA',
@@ -51,11 +50,11 @@ export class SolutionsSection {
       title: 'Automação de processos',
       icon: 'arrow-repeat',
       summary:
-        'Eliminação de tarefas repetitivas e manuais, conectando sistemas e tornando o dia a dia operacional mais previsível.',
+        'Eliminação de tarefas repetitivas com fluxos em n8n rodando em VPS própria da empresa, conectando sistemas sem cobranças abusivas por execução.',
       practicalResults: [
         'Menos retrabalho copiando informações entre formulários, planilhas e atendimentos.',
-        'Notificações, registros e encaminhamentos executados de forma automática.',
-        'Mais tempo da equipe dedicado a vendas, entregas e atendimento estratégico.',
+        'Infraestrutura self-hosted (n8n em servidor próprio) pertencente à sua empresa, sem taxas crescentes por tarefa.',
+        'Notificações, registros e encaminhamentos automáticos para a equipe focar em vendas e entregas.',
       ],
       segmentExamples: 'Rotinas administrativas, cadastros, aprovações, envios e fluxos internos.',
       ctaLabel: 'Solicitar diagnóstico de automação',
@@ -65,11 +64,11 @@ export class SolutionsSection {
       title: 'Sistemas completos sob medida',
       icon: 'layers',
       summary:
-        'Aplicações web desenvolvidas para a realidade da sua operação quando ferramentas genéricas já não acompanham o crescimento.',
+        'Aplicações web desenvolvidas para a realidade da sua operação com código-fonte entregue ao cliente, controle de acesso e aderência à LGPD.',
       practicalResults: [
-        'Ferramenta moldada ao processo real da empresa, superando planilhas soltas.',
-        'Organização segura de cadastros, históricos, pedidos ou atendimentos.',
-        'Base estruturada para evoluir em etapas conforme orçamento e prioridade.',
+        'Ferramenta moldada ao processo real da empresa, superando planilhas soltas e sistemas rígidos.',
+        'Propriedade do código e dos dados na sua infraestrutura, sem mensalidades por usuário adicional nem aprisionamento.',
+        'Permissões de acesso, histórico rastreável e conformidade com a LGPD desde a arquitetura inicial.',
       ],
       segmentExamples: 'Operações com regras particulares, permissões de acesso e dados críticos.',
       ctaLabel: 'Solicitar diagnóstico de sistema',

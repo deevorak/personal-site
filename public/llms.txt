@@ -1,0 +1,51 @@
+# Carlos Rocha Consultoria em TI
+
+> Consultoria em TI e desenvolvimento de software para pequenas e médias empresas (PMEs) no Brasil. Mais de 20 anos de experiência em engenharia corporativa e sistemas de atendimento ao cidadão, com atendimento direto do diagnóstico à entrega.
+
+Última atualização: 09/12/2026
+
+## Páginas Principais
+
+- [Página inicial](https://rocha-consultoria.tech/): Visão geral de impacto, soluções, case em produção (Synapse Help Desk B2B), diferenciais, stack tecnológica, processo, formatos de entrada, FAQ e contato direto.
+- [Política de Privacidade e LGPD](https://rocha-consultoria.tech/privacidade): Política de tratamento de dados (Lei nº 13.709/2018), ausência de cookies publicitários e direitos do titular.
+
+## Serviços
+
+1. **Agentes de IA para atendimento**: Assistentes integrados via API Oficial do WhatsApp Business (Meta) para evitar bloqueios de número, treinados com a documentação validada da empresa (RAG), aderentes à LGPD e com regras claras de transferência para atendimento humano.
+2. **Automação de processos**: Eliminação de tarefas manuais entre formulários, planilhas e sistemas com fluxos em n8n rodando em VPS própria da empresa (self-hosted), sem taxas crescentes por execução.
+3. **Sites corporativos**: Páginas institucionais rápidas, responsivas, otimizadas para SEO/Google e estruturadas para converter visitas em conversas no WhatsApp ou e-mail.
+4. **Sistemas completos sob medida**: Aplicações web moldadas às regras reais do negócio, com entrega do código-fonte ao cliente, controle de acesso, conformidade com a LGPD e evolução modular sem aprisionamento (vendor lock-in).
+
+## Case em Produção: Synapse Help Desk B2B
+
+Plataforma corporativa multi-empresa em operação para sustentação de automações, integrações e portais B2B:
+
+- **Controle de SLA**: prazos de 24h a 48h em horas corridas com alertas visuais preventivos.
+- **Isolamento multi-empresa**: autenticação e controle de acesso corporativo via Keycloak.
+- **Assistente técnico IA (RAG)**: autoatendimento 24/7 fundamentado nos manuais oficiais armazenados no Cloudflare R2, vetorizados em PostgreSQL (`pgvector`) via fila Redis Streams e cache semântico.
+- **Auditoria completa**: histórico cronológico imutável por etapa e implantação piloto estruturada em 2 semanas.
+
+## Diferenciais e Formatos de Entrada
+
+- **Contato direto com quem executa**: atuação conduzida por Carlos Rocha como profissional autônomo (pessoa física), com contrato formal de prestação de serviços e comprovação fiscal via contrato, recibo ou RPA (Recibo de Pagamento Autônomo).
+- **Formatos de entrada**:
+  - *Diagnóstico gratuito* (sem custo inicial, direto ao gargalo principal);
+  - *Entrega enxuta inicial* (1 a 3 semanas para site corporativo, automação com n8n ou agente de IA);
+  - *Sistema sob medida por etapas* (evolução modular com entregas parciais validadas).
+- **Arquitetura sem dependência**: código-fonte e infraestrutura self-hosted pertencem à empresa cliente.
+
+## Stack Tecnológica
+
+- **Backend e segurança**: Java 25, Spring Boot, Keycloak (SSO / OAuth2).
+- **IA, automação e eventos**: n8n, Apache Kafka, APIs REST, Webhooks, LLMs e RAG.
+- **Dados e armazenamento**: PostgreSQL com `pgvector`, Redis, Cloudflare R2.
+- **Infraestrutura e front-end**: Docker, Kubernetes, VPS Linux, Angular e Bootstrap.
+
+## Localização e Canais Oficiais
+
+- **Localização**: Base em Porto Alegre/RS · Atendimento remoto para todo o Brasil.
+- **Site**: https://rocha-consultoria.tech/
+- **WhatsApp**: +55 51 99242-9952
+- **E-mail**: contato@rocha-consultoria.tech
+- **Instagram**: https://www.instagram.com/rocha_consultoria_ti/
+- **GitHub**: https://github.com/deevorak

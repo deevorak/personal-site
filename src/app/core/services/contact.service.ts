@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { IconName } from '../../shared/components/icon/icon-paths';
 import {
@@ -13,6 +14,7 @@ import {
 })
 export class ContactService {
   private readonly document = inject(DOCUMENT);
+  private readonly router = inject(Router);
 
   readonly ownerName = environment.ownerName;
   readonly ownerRole = environment.ownerRole;
@@ -136,8 +138,28 @@ export class ContactService {
   scrollToSection(sectionId: string): void {
     const cleanId = sectionId.replace(/^#/, '');
     const target = this.document.getElementById(cleanId);
-    if (!target) return;
+    if (target) {
+      this.scrollElementIntoView(target);
+      return;
+    }
 
+    void this.router.navigate(['/'], { fragment: cleanId }).then((navigated) => {
+      if (!navigated || typeof window === 'undefined') return;
+      requestAnimationFrame(() => {
+        if (cleanId === 'inicio') {
+          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          return;
+        }
+        const homeTarget = this.document.getElementById(cleanId);
+        if (homeTarget) {
+          this.scrollElementIntoView(homeTarget);
+        }
+      });
+    });
+  }
+
+  private scrollElementIntoView(target: HTMLElement): void {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;

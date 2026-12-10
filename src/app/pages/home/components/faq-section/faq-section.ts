@@ -23,15 +23,21 @@ export class FaqSection {
     },
     {
       id: 'faq-contratacao',
-      question: 'Como funciona o formato de contratação e o pagamento?',
+      question: 'Como funciona o formato de contratação, o contrato e o comprovante fiscal?',
       answer:
-        'O atendimento é conduzido diretamente por Carlos Rocha em atuação como profissional autônomo (pessoa física). Desde o início, formalizamos proposta clara com escopo fechado, cronograma por etapas e condições de pagamento alinhadas à rotina da sua empresa, garantindo contato direto do diagnóstico à entrega.',
+        'O atendimento é conduzido diretamente por Carlos Rocha como profissional autônomo (pessoa física). Antes do início, formalizamos contrato de prestação de serviços com escopo fechado, cronograma e marcos de pagamento vinculados às entregas (entrada e validação por etapa). Para a contabilidade da empresa, a comprovação ocorre via contrato formal, recibo de prestação de serviços ou RPA (Recibo de Pagamento Autônomo), conforme a política fiscal da contratante.',
     },
     {
       id: 'faq-agentes-ia',
-      question: 'Como funcionam os agentes de IA no atendimento? Há risco de respostas erradas?',
+      question: 'Como funcionam os agentes de IA no WhatsApp? Há risco de respostas erradas ou bloqueio do número?',
       answer:
-        'Os agentes de IA são configurados com foco em controle e segurança: trabalham em cima das informações reais do seu negócio, com regras claras do que podem responder, tom adequado ao cliente e critérios definidos para encaminhar situações específicas para atendimento humano. O objetivo é agilizar dúvidas recorrentes e triagem sem improvisos.',
+        'Os agentes de IA são configurados com foco em controle, segurança e conformidade com a LGPD: utilizam a API Oficial do WhatsApp Business (Meta) para evitar riscos de bloqueio de número e trabalham estritamente sobre as informações validadas do seu negócio, com regras claras do que podem responder, tom adequado ao cliente e critérios definidos para encaminhar situações específicas para atendimento humano.',
+    },
+    {
+      id: 'faq-propriedade-lgpd',
+      question: 'O código do sistema e as automações em n8n ficam com a minha empresa? Como fica a LGPD?',
+      answer:
+        'Sim. Tanto o código-fonte de sistemas e sites sob medida quanto as automações em n8n implantadas em VPS própria pertencem à sua empresa, evitando dependência de fornecedor e cobranças abusivas por usuário ou por execução. Além disso, os projetos seguem boas práticas da LGPD, com isolamento dos dados no ambiente do cliente e controle rigoroso de acesso.',
     },
     {
       id: 'faq-projeto-pronto',

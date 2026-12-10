@@ -11,4 +11,16 @@ import { Icon } from '../../../../shared/components/icon/icon';
 })
 export class HeroSection {
   readonly contactService = inject(ContactService);
+
+  readonly microProofs: readonly string[] = [
+    '+20 anos em TI corporativa',
+    'Atendimento direto sem intermediários',
+    'Arquitetura com IA e código próprio',
+    'Porto Alegre/RS e remoto',
+  ];
+
+  scrollToCase(event: Event): void {
+    event.preventDefault();
+    this.contactService.scrollToSection('case-synapse');
+  }
 }

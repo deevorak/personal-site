@@ -98,3 +98,16 @@ export interface SynapsePilotStep {
   title: string;
   description: string;
 }
+
+export interface TechBusinessBenefit {
+  icon: IconName;
+  title: string;
+  description: string;
+}
+
+export interface ProcessEntryFormat {
+  badge: string;
+  title: string;
+  description: string;
+  highlight: string;
+}

@@ -21,6 +21,10 @@
           aplicados para estruturar agentes de IA, automação de processos, sites corporativos e
           sistemas sob medida para pequenas e médias empresas.
         </p>
+        <p class="small footer-muted d-inline-flex align-items-center gap-2 mb-0">
+          <app-icon name="globe2" class="footer-accent-cyan flex-shrink-0" />
+          <span>Base em Porto Alegre/RS · Atendimento remoto para todo o Brasil</span>
+        </p>
       </div>
 
       <div class="col-sm-6 col-lg-3">
@@ -34,6 +38,11 @@
           <li>
             <a class="footer-link" href="#solucoes" (click)="navigateTo('solucoes', $event)">
               Soluções e frentes de trabalho
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href="#case-synapse" (click)="navigateTo('case-synapse', $event)">
+              Case Synapse Help Desk
             </a>
           </li>
           <li>
@@ -133,19 +142,24 @@
       </div>
     </div>
 
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pt-4 small footer-muted">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pt-4 small footer-muted">
       <p class="mb-0">
         © {{ currentYear() }} Carlos Rocha Consultoria em TI.
         <span class="d-inline-block">Marcas e logotipos exibidos pertencem aos seus respectivos proprietários.</span>
       </p>
-      <a
-        href="#inicio"
-        class="footer-link d-inline-flex align-items-center gap-1 align-self-start align-self-sm-center"
-        (click)="navigateTo('inicio', $event)"
-      >
-        <span>Voltar ao topo</span>
-        <app-icon name="arrow-up" />
-      </a>
+      <div class="d-flex flex-wrap align-items-center gap-3 flex-shrink-0">
+        <a class="footer-link" routerLink="/privacidade">
+          Política de Privacidade (LGPD)
+        </a>
+        <a
+          href="#inicio"
+          class="footer-link d-inline-flex align-items-center gap-1"
+          (click)="navigateTo('inicio', $event)"
+        >
+          <span>Voltar ao topo</span>
+          <app-icon name="arrow-up" />
+        </a>
+      </div>
     </div>
   </div>
 </footer>

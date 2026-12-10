@@ -22,15 +22,35 @@
         tarefas manuais e escalar a operação da sua empresa.
       </p>
 
-      <a
-        class="btn btn-whatsapp btn-lg px-4 py-3 d-inline-flex align-items-center justify-content-center gap-2 hero-cta"
-        [href]="contactService.whatsappUrl()"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <app-icon name="whatsapp" class="fs-5" />
-        <span>Conversar no WhatsApp</span>
-      </a>
+      <div class="hero-actions d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-center gap-3">
+        <a
+          class="btn btn-whatsapp btn-lg px-4 py-3 d-inline-flex align-items-center justify-content-center gap-2 hero-cta"
+          [href]="contactService.whatsappUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" class="fs-5" />
+          <span>Conversar no WhatsApp</span>
+        </a>
+
+        <a
+          class="btn btn-lg d-inline-flex align-items-center justify-content-center gap-2 hero-cta-secondary"
+          href="#case-synapse"
+          (click)="scrollToCase($event)"
+        >
+          <span>Ver case em produção (Synapse)</span>
+          <app-icon name="arrow-down-short" class="fs-5" />
+        </a>
+      </div>
+
+      <ul class="hero-proof-list list-unstyled mb-0" aria-label="Principais credenciais">
+        @for (proof of microProofs; track proof) {
+          <li class="hero-proof-item">
+            <app-icon name="check2" class="hero-proof-icon flex-shrink-0" />
+            <span>{{ proof }}</span>
+          </li>
+        }
+      </ul>
     </div>
   </div>
 </section>
